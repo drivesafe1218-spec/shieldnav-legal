@@ -47,7 +47,7 @@
 
 <header class="page-hero">
   <h1>Crime Data Disclaimer</h1>
-  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: November 10, 2026</p>
+  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: December 1, 2026</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
@@ -55,14 +55,15 @@
   <ol>
     <li><a href="#s1">What Crime Data Is</a></li>
     <li><a href="#s2">Data Sources and Limitations</a></li>
-    <li><a href="#s3">Not a Real-Time Safety System</a></li>
-    <li><a href="#s4">Fair Housing and Anti-Discrimination Statement</a></li>
-    <li><a href="#s5">No Guarantee of Safety</a></li>
-    <li><a href="#s6">Navigation Safety</a></li>
-    <li><a href="#s7">Emergency Situations</a></li>
-    <li><a href="#s8">Data Methodology</a></li>
-    <li><a href="#s9">Limitation of Liability</a></li>
-    <li><a href="#s10">Contact Us</a></li>
+    <li><a href="#s3">Data Sources by City</a></li>
+    <li><a href="#s4">Not a Real-Time Safety System</a></li>
+    <li><a href="#s5">Fair Housing and Anti-Discrimination Statement</a></li>
+    <li><a href="#s6">No Guarantee of Safety</a></li>
+    <li><a href="#s7">Navigation Safety</a></li>
+    <li><a href="#s8">Emergency Situations</a></li>
+    <li><a href="#s9">Data Methodology</a></li>
+    <li><a href="#s10">Limitation of Liability</a></li>
+    <li><a href="#s11">Contact Us</a></li>
   </ol>
 </nav>
 
@@ -75,11 +76,11 @@
 
   <section id="s1">
     <h2>1. What Crime Data Is</h2>
-    <p>ShieldNav displays crime incident data licensed from CrimeoMeter, which collects incident reports published by police departments and city open-data portals. This data includes reported incidents such as theft, assault, burglary, vandalism, and other offenses as classified by local law enforcement agencies.</p>
+    <p>ShieldNav displays crime incident data that comes from city open-data portals published by city governments and police departments and, for some cities, from a licensed data provider, <a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a>. The sources for each city are listed in <a href="#s3">Data Sources by City</a>. This data includes reported incidents such as theft, assault, burglary, vandalism, and other offenses as classified by local law enforcement agencies.</p>
     <p>Crime data is used to:</p>
     <ul>
       <li>Display incident markers on the map</li>
-      <li>Rank route alternatives by the incidents reported near each one</li>
+      <li>Rank route alternatives by the incidents reported near each one, over the history period you pick in the app (3, 6, or 12 months)</li>
       <li>Suggest potentially safer route alternatives during navigation</li>
     </ul>
     <p><strong>Crime data is one informational input among many</strong> — it is not a comprehensive picture of an area's safety, character, or the likelihood of any future event.</p>
@@ -87,24 +88,83 @@
 
   <section id="s2">
     <h2>2. Data Sources and Limitations</h2>
-    <p>ShieldNav obtains crime incident data from CrimeoMeter, which collects it from police departments and city open-data portals. ShieldNav currently covers select Illinois cities, listed in the app under Settings &rsaquo; Crime Coverage Cities. This data has significant inherent limitations:</p>
+    <p>ShieldNav obtains crime incident data from city open-data portals and from a licensed provider, CrimeoMeter. Current coverage is listed in the app under Settings &rsaquo; Data sources and in <a href="#s3">Data Sources by City</a> below. This data has significant inherent limitations:</p>
     <ul>
       <li><strong>Underreporting:</strong> Many crimes, particularly domestic violence, sexual assault, and hate crimes, are chronically underreported to law enforcement. The absence of reported incidents does not mean an area is free of crime.</li>
       <li><strong>Reporting delays:</strong> Data is published on a lag. Incidents from the past 24–72 hours (or longer) may not yet appear in our data feed.</li>
       <li><strong>Geocoding inaccuracies:</strong> Some incidents are geocoded to approximate locations or block-level centroids, not precise incident addresses. Map pins may be off by a city block or more.</li>
       <li><strong>Record quality:</strong> Incident reports may contain errors, duplicates, or charges that were later reduced, dismissed, or determined to be unfounded.</li>
       <li><strong>Classification inconsistency:</strong> Crime classification systems vary by jurisdiction. The same act may be classified differently in different cities.</li>
-      <li><strong>Coverage gaps:</strong> Not all cities or jurisdictions publish crime data publicly. ShieldNav's coverage is limited to cities where data is available. See our <a href="https://shieldnav.com/coverage">coverage list</a> in the app.</li>
+      <li><strong>Coverage gaps:</strong> Not all cities or jurisdictions publish crime data publicly. ShieldNav's coverage is limited to cities where data is available. See the coverage list in the app (Settings &rsaquo; Data sources) and <a href="#s3">Data Sources by City</a> below.</li>
       <li><strong>Not comprehensive:</strong> Open data portals do not include all incident types — federal crimes, certain juvenile records, and sealed records are excluded.</li>
     </ul>
     <div class="callout warn">
       <strong>Important:</strong>
-      <p>ShieldNav does not independently verify individual incident reports. We display data as received from our data provider. ShieldNav is not responsible for errors, omissions, or inaccuracies in source data.</p>
+      <p>ShieldNav does not independently verify individual incident reports. We display data as received from the source publishing it, after the cleaning described in <a href="#s9">Data Methodology</a>. ShieldNav is not responsible for errors, omissions, or inaccuracies in source data.</p>
     </div>
   </section>
 
   <section id="s3">
-    <h2>3. Not a Real-Time Safety System</h2>
+    <h2>3. Data Sources by City</h2>
+    <p>Each city's crime data comes from the source below, under the license or terms shown. The credit in the last column is the attribution the app displays wherever that city's data appears. Until Chicago moves to the City of Chicago Data Portal, Chicago data may still be supplied through CrimeoMeter.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>City</th>
+            <th>Source</th>
+            <th>License / terms</th>
+            <th>Credit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- data-city="chicago" -->
+          <tr data-city="chicago">
+            <td>Chicago, IL</td>
+            <td><a href="https://data.cityofchicago.org" target="_blank" rel="noopener">City of Chicago Data Portal</a></td>
+            <td><a href="https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html" target="_blank" rel="noopener">City of Chicago Data Portal Terms of Use</a></td>
+            <td>Crime data from the City of Chicago Data Portal.</td>
+          </tr>
+          <!-- data-city="dallas" -->
+          <tr data-city="dallas">
+            <td>Dallas, TX</td>
+            <td><a href="https://www.dallasopendata.com" target="_blank" rel="noopener">City of Dallas Open Data</a></td>
+            <td><a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC-BY 1.0</a></td>
+            <td>Contains data from the City of Dallas Open Data portal, made available under the ODC Attribution License.</td>
+          </tr>
+          <!-- data-city="san-francisco" -->
+          <tr data-city="san-francisco">
+            <td>San Francisco, CA</td>
+            <td><a href="https://datasf.org" target="_blank" rel="noopener">DataSF</a></td>
+            <td><a href="https://opendatacommons.org/licenses/pddl/1-0/" target="_blank" rel="noopener">PDDL 1.0</a></td>
+            <td>Data from DataSF, City and County of San Francisco.</td>
+          </tr>
+          <!-- data-city="washington-dc" -->
+          <tr data-city="washington-dc">
+            <td>Washington, DC</td>
+            <td><a href="https://opendata.dc.gov" target="_blank" rel="noopener">Open Data DC</a></td>
+            <td><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></td>
+            <td>Crime data courtesy of the DC Metropolitan Police Department via Open Data DC.</td>
+          </tr>
+          <!-- data-city="crimeometer-il" -->
+          <tr data-city="crimeometer-il">
+            <td>Schaumburg, Downers Grove, Hanover Park, IL</td>
+            <td><a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a></td>
+            <td>Licensed</td>
+            <td>Crime data provided by CrimeoMeter.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>More cities are added over time; the in-app Data sources screen always lists the current sources.</p>
+
+    <h3 id="chicago-disclaimer">City of Chicago</h3>
+    <p>As required by the City of Chicago's Data Portal Terms of Use:</p>
+    <p>This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
+  </section>
+
+  <section id="s4">
+    <h2>4. Not a Real-Time Safety System</h2>
     <p>ShieldNav is <strong>not</strong> a real-time crime alert system. The app:</p>
     <ul>
       <li>Does <strong>not</strong> receive live feeds from 911 dispatch centers</li>
@@ -115,8 +175,8 @@
     <p>All crime data shown in ShieldNav is historical, typically ranging from hours to years old depending on the data source refresh cycle and the city. Route comparisons are based on historical incident patterns, not live conditions.</p>
   </section>
 
-  <section id="s4">
-    <h2>4. Fair Housing and Anti-Discrimination Statement</h2>
+  <section id="s5">
+    <h2>5. Fair Housing and Anti-Discrimination Statement</h2>
     <p>ShieldNav is committed to ensuring its services are not used to facilitate unlawful discrimination. Crime data has historically been correlated with race and socioeconomic status due to decades of systemic over-policing in certain communities — this correlation reflects historical law enforcement patterns, not the character or safety of those communities or the people who live there.</p>
     <div class="callout info">
       <strong>Our data policy:</strong>
@@ -131,8 +191,8 @@
     <p>Such use violates the Fair Housing Act (42 U.S.C. § 3604), the Equal Credit Opportunity Act, and ShieldNav's <a href="https://shieldnav.com/terms">Terms of Use</a>. We reserve the right to suspend accounts we believe are being used in this manner.</p>
   </section>
 
-  <section id="s5">
-    <h2>5. No Guarantee of Safety</h2>
+  <section id="s6">
+    <h2>6. No Guarantee of Safety</h2>
     <p>ShieldNav's route recommendations, safety rankings, and crime data are informational tools only. <strong>No route is guaranteed to be free from crime, danger, or hazard.</strong></p>
     <p>The route marked Safest may still involve risk. A route not marked Safest may be perfectly safe at the time you travel. Crime patterns change. ShieldNav cannot predict future events.</p>
     <p>You should:</p>
@@ -143,8 +203,8 @@
     </ul>
   </section>
 
-  <section id="s6">
-    <h2>6. Navigation Safety</h2>
+  <section id="s7">
+    <h2>7. Navigation Safety</h2>
     <div class="callout danger">
       <strong>Do not use your phone while driving.</strong>
       <p>Use audio guidance only while operating a vehicle. Interacting with the ShieldNav app while driving is dangerous and may be illegal in your jurisdiction. You are solely responsible for safe vehicle operation at all times.</p>
@@ -157,8 +217,8 @@
     </ul>
   </section>
 
-  <section id="s7">
-    <h2>7. Emergency Situations</h2>
+  <section id="s8">
+    <h2>8. Emergency Situations</h2>
     <div class="callout danger">
       <strong>🚨 If you are in danger or witness a crime in progress, call 911 immediately.</strong>
       <p>ShieldNav is not connected to emergency services. The app cannot contact police, fire, or medical services on your behalf. Do not use ShieldNav as a substitute for calling emergency services.</p>
@@ -166,8 +226,8 @@
     <p>After reaching safety, you can report crime incidents through your local government's non-emergency line or online reporting portal. ShieldNav may eventually reflect newly reported incidents after they appear in public data sources.</p>
   </section>
 
-  <section id="s8">
-    <h2>8. Data Methodology</h2>
+  <section id="s9">
+    <h2>9. Data Methodology</h2>
     <p>When you plan a trip, HERE returns several possible routes. ShieldNav compares them using the reported incidents near each one:</p>
     <ul>
       <li><strong>Incidents near each route:</strong> ShieldNav counts the reported incidents within your Crime Detection Radius of each route. You can change the radius in Crime Routing Preferences.</li>
@@ -176,11 +236,12 @@
       <li><strong>Sometimes there is no Safest:</strong> If every route comes back clean, or too little was checked to call one safer, no route gets the badge.</li>
     </ul>
     <p>ShieldNav does not give neighborhoods, streets, or routes a safety score. The Safest and Fastest badges are the only safety signal in the app. The comparison uses only the type, location, and date of reported incidents &mdash; never the demographics of an area or its residents. Reported crime reflects which crimes are reported and where police patrol, not just where crime happens, so treat the comparison as one input, not a verdict on an area. This methodology may change over time; the in-app guide (Settings &rsaquo; How ShieldNav works) always describes the current version.</p>
-    <p><strong>Data attribution:</strong> Crime data is licensed from <a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a>, which collects incident reports published by police departments and city open-data portals. ShieldNav does not claim ownership of the underlying incident data. Every screen that shows crime data in the app credits CrimeoMeter as the source.</p>
+    <p><strong>Data sources and cleaning:</strong> For cities that publish open data, ShieldNav imports the published incident records daily and cleans them before use. Each offense is mapped to a standard FBI NIBRS category so that different cities can be compared, victim, suspect, and officer details are removed, and apartment and unit numbers are removed from addresses. Up to 12 months of history is kept. For cities supplied by CrimeoMeter, incident data is licensed from <a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a>, which collects incident reports published by police departments and city open-data portals.</p>
+    <p><strong>Data attribution:</strong> ShieldNav does not claim ownership of the underlying incident data. Each source is credited in the app wherever its data appears, and the sources, licenses, and credits are listed in <a href="#s3">Data Sources by City</a>.</p>
   </section>
 
-  <section id="s9">
-    <h2>9. Limitation of Liability</h2>
+  <section id="s10">
+    <h2>10. Limitation of Liability</h2>
     <p>To the fullest extent permitted by applicable law, ShieldNav and its officers, directors, employees, agents, licensors, and service providers shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising from:</p>
     <ul>
       <li>Your reliance on crime data, Safest or Fastest badges, or route recommendations provided by the app</li>
@@ -193,8 +254,8 @@
     <p>This disclaimer is subject to the full <a href="https://shieldnav.com/terms#s10">Limitation of Liability</a> section in our Terms of Use.</p>
   </section>
 
-  <section id="s10">
-    <h2>10. Contact Us</h2>
+  <section id="s11">
+    <h2>11. Contact Us</h2>
     <p>If you have questions about our crime data sources, methodology, or this disclaimer, please contact us:</p>
     <ul>
       <li><strong>Email:</strong> <a href="mailto:support@shieldnav.com">support@shieldnav.com</a></li>
