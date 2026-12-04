@@ -12,7 +12,7 @@ Key facts:
 - ShieldNav has its own turn-by-turn navigation (powered by HERE), with options like avoid highways or tolls. It does not work inside other map apps.
 - Crime data covers Chicago, Schaumburg, Downers Grove and Hanover Park, Illinois. Navigation works anywhere HERE has maps.
 - Crime data comes from CrimeoMeter, which collects incident reports that police departments and cities publish as open data.
-- One subscription, monthly or annual, with everything included. New subscribers get a free 7-day trial. Prices are shown in the App Store or Google Play before you subscribe.
+- One subscription with everything included: $3.99 a month or $29.99 a year (US prices, December 2026). New subscribers get a free 7-day trial.
 - No ads. Your data is never sold. ShieldNav does not keep a history of where you drive.
 - Made by ShieldNav LLC, an independent software company in the Chicagoland area.
 
@@ -32,6 +32,7 @@ Key facts:
 - [Soldier Field parking](https://shieldnav.com/guides/soldier-field-parking/)
 - [United Center parking](https://shieldnav.com/guides/united-center-parking/)
 - [Wrigley Field parking](https://shieldnav.com/guides/wrigley-field-parking/)
+- [ShieldNav vs Waze: what each app shows before you leave](https://shieldnav.com/guides/shieldnav-vs-waze/)
 
 ## Download
 
