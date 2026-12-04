@@ -21,6 +21,16 @@
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="/assets/css/brand.css" />
+  <!-- HeyCatch analytics (https://heycatch.ai/agents.md): pinned to the latest stable SDK -->
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+    analytics.init({
+      projectKey: 'hck_pk_xo2xuDjg2SJiLzKIyaR4BzXxSynBbBjR',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
 </head>
 <body>
 
