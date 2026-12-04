@@ -95,6 +95,7 @@ input:focus-visible,
 }
 .site-nav .nav-logo {
   display: flex;
+  min-height: 44px;
   align-items: center;
   gap: 10px;
   text-decoration: none;
@@ -738,7 +739,8 @@ a.hub-card.primary p { color: rgba(255,255,255,0.88); }
     background: none;
     border: 1px solid var(--border);
     border-radius: var(--r-input);
-    padding: 6px 12px;
+    min-height: 44px;
+    padding: 6px 14px;
     font: 500 0.875rem 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--text-1);
     cursor: pointer;
@@ -751,7 +753,7 @@ a.hub-card.primary p { color: rgba(255,255,255,0.88); }
     gap: 4px;
     padding-top: 6px;
   }
-  .site-nav.js-collapsible.open .nav-links a { font-size: 1rem; padding: 8px 0; }
+  .site-nav.js-collapsible.open .nav-links a { font-size: 1rem; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
   .site-nav.js-collapsible.open .nav-links a.nav-cta { padding: 8px 16px; margin-top: 4px; }
   .site-nav.js-collapsible.open .nav-links a.nav-badge { padding: 0; margin-top: 6px; }
 }
