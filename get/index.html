@@ -17,6 +17,16 @@
     main.get h1 { margin: 0; font-size: 1.6rem; }
     main.get p { margin: 0; }
   </style>
+  <!-- HeyCatch analytics (https://heycatch.ai/agents.md): pinned to the latest stable SDK -->
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+    analytics.init({
+      projectKey: 'hck_pk_xo2xuDjg2SJiLzKIyaR4BzXxSynBbBjR',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
 </head>
 <body>
   <main id="main" class="get">

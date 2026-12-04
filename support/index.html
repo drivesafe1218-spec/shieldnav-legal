@@ -25,6 +25,16 @@
     main { max-width: 780px; margin: 0 auto; padding: 32px 24px 64px; }
     @media (max-width: 600px) { main { padding: 24px 16px 48px; } }
   </style>
+  <!-- HeyCatch analytics (https://heycatch.ai/agents.md): pinned to the latest stable SDK -->
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+    analytics.init({
+      projectKey: 'hck_pk_xo2xuDjg2SJiLzKIyaR4BzXxSynBbBjR',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
 </head>
 <body>
 
