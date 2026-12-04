@@ -57,7 +57,7 @@
   background: linear-gradient(180deg, #fff 30%, #9FD2F5 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
-.home-hero-sub { font-size: 1rem; line-height: 1.5; color: var(--on-dark-2); max-width: 34ch; margin: 0 auto 16px; }
+.home-hero-sub { font-size: 1rem; line-height: 1.5; color: var(--on-dark-2); max-width: 40ch; margin: 0 auto 16px; }
 .home-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .home .store-badge { display: inline-flex; }
 .home .store-badge img { display: block; height: 50px; width: auto; }
@@ -66,7 +66,7 @@
 @media (min-width: 821px) {
   .home-hero { padding: 72px 32px 88px; }
   /* No hero phone (Nov 14): copy is centered and the scroll tour carries the screenshots. */
-  .home-hero-sub { font-size: 1.2rem; max-width: 36ch; margin-bottom: 28px; }
+  .home-hero-sub { font-size: 1.2rem; max-width: 44ch; margin-bottom: 28px; }
 }
 
 /* ── Statement beat ── */
@@ -79,6 +79,8 @@
   background: linear-gradient(100deg, #fff 20%, #7CC4F5 60%, #0B75C2 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
+
+.statement-sub { max-width: 36em; margin: 20px auto 0; font-size: 1.05rem; line-height: 1.55; color: var(--on-dark-2); text-wrap: pretty; }
 
 /* ── Tour: default (no JS / reduced motion) = a simple list with posters ── */
 .tour { background: var(--dark); color: var(--on-dark); }
@@ -185,6 +187,29 @@
   .stats { padding: 96px 32px 104px; }
   .stats-row { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .stats-row li { padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.14); }
+}
+
+/* ── Reviews + proof strip (real App Store reviews; add new ones as they land) ── */
+.reviews { background: var(--dark); padding: 8px 22px 72px; }
+.reviews-inner { max-width: 1080px; margin: 0 auto; }
+.reviews-title { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -0.02em; color: #fff; text-align: center; margin: 0 0 28px; }
+.review-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.review-card { margin: 0; background: var(--dark-2); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r-card); padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
+.review-stars { margin: 0; color: #FFC94D; letter-spacing: 0.12em; font-size: 1.05rem; line-height: 1; }
+.review-card blockquote { margin: 0; }
+.review-card blockquote p { margin: 0; color: #fff; font-size: 1.08rem; line-height: 1.55; }
+.review-card figcaption { margin-top: auto; font-size: 0.82rem; color: var(--on-dark-3); }
+.proof-strip { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.proof-strip p { margin: 0; color: var(--on-dark-2); font-size: 0.95rem; }
+.proof-rating a { color: #fff; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.proof-rating a span { color: #FFC94D; }
+.proof-sub { display: block; color: var(--on-dark-3); font-size: 0.85rem; }
+.proof-rating a + .proof-sub { margin-top: -6px; }
+.proof-social a { color: var(--blue-on-dark); display: inline-block; padding: 10px 4px; }
+@media (min-width: 821px) {
+  .reviews { padding: 24px 32px 104px; }
+  .review-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .proof-strip { flex-direction: row; justify-content: center; gap: 28px; }
 }
 
 /* ── Light info sections ── */

@@ -1,0 +1,40 @@
+# ShieldNav
+
+> ShieldNav is a turn-by-turn navigation app for iPhone and Android, built for Chicagoland drivers. It shows the crime reported along each route option before you leave, so you can pick the route you feel good about. Smarter Routing. Safer Arrivals.
+
+ShieldNav shows historical, police-reported crime data. It does not predict crime, score neighborhoods, or guarantee safety.
+
+Key facts:
+- Every trip gets three route options (Safest, Fastest and an Alternative), each with its ETA, traffic delay and the number of crime incidents reported along it.
+- Tap any incident to see what was reported, when, and how close it was to the route.
+- Parking Safety checks the crime reported around your drop-off before you arrive.
+- Crime Radar keeps you aware of nearby reported incidents while you drive.
+- ShieldNav has its own turn-by-turn navigation (powered by HERE), with options like avoid highways or tolls. It does not work inside other map apps.
+- Crime data covers Chicago, Schaumburg, Downers Grove and Hanover Park, Illinois. Navigation works anywhere HERE has maps.
+- Crime data comes from CrimeoMeter, which collects incident reports that police departments and cities publish as open data.
+- One subscription with everything included: $3.99 a month or $29.99 a year (US prices, December 2026). New subscribers get a free 7-day trial.
+- No ads. Your data is never sold. ShieldNav does not keep a history of where you drive.
+- Made by ShieldNav LLC, an independent software company in the Chicagoland area.
+
+## Pages
+
+- [Home](https://shieldnav.com/): what ShieldNav does, a tour of the app, and common questions
+- [Product](https://shieldnav.com/product/): features, the crime layer and its limits, requirements
+- [Pricing](https://shieldnav.com/pricing/): monthly and annual plans side by side, trial and billing terms
+- [FAQ](https://shieldnav.com/faq/): coverage, data sources, subscription, cancellations, privacy
+- [About](https://shieldnav.com/about/): the company and how it approaches crime data and your data
+- [Crime Data Disclaimer](https://shieldnav.com/crime-disclaimer/): accuracy limits, data sources by city, Fair Housing position
+- [Privacy Policy](https://shieldnav.com/privacy/)
+- [Support](https://shieldnav.com/support/)
+
+## Guides
+
+- [Soldier Field parking](https://shieldnav.com/guides/soldier-field-parking/)
+- [United Center parking](https://shieldnav.com/guides/united-center-parking/)
+- [Wrigley Field parking](https://shieldnav.com/guides/wrigley-field-parking/)
+- [ShieldNav vs Waze: what each app shows before you leave](https://shieldnav.com/guides/shieldnav-vs-waze/)
+
+## Download
+
+- [App Store (iPhone)](https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&ct=website&mt=8)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb)

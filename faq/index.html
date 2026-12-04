@@ -46,6 +46,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
     <div class="nav-links" id="site-nav-links">
       <a href="/product">Product</a>
+      <a href="/pricing">Pricing</a>
       <a href="/about">About</a>
       <a href="/faq" aria-current="page">FAQ</a>
       <a href="/support">Support</a>
@@ -71,6 +72,11 @@
       <div class="faq-item">
         <h3>Why not just use my regular map app?</h3>
         <p>Your map app shows traffic. It doesn&rsquo;t show the crime reported along the way. ShieldNav is full turn-by-turn navigation that shows your route options, each with the crime reported along it, so you can pick the Safest route before you leave. It has its own navigation and doesn&rsquo;t work inside other map apps.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Who is ShieldNav for?</h3>
+        <p>Drivers in the Chicagoland area who want to see the crime reported along a route, and around where they&rsquo;ll park, before they go. It isn&rsquo;t for you if you want an add-on for another map app (ShieldNav has its own navigation), or if you mostly drive outside Chicago, Schaumburg, Downers Grove and Hanover Park, where you&rsquo;d get navigation without the crime layer.</p>
       </div>
 
       <div class="faq-item">
@@ -105,7 +111,7 @@
 
       <div class="faq-item">
         <h3>Do I need a subscription?</h3>
-        <p>Yes, after the free trial. ShieldNav is one app with one subscription &mdash; there is no limited free version. New subscribers start with a <strong>7-day free trial</strong> with full access (Apple or Google decides eligibility based on your Apple&nbsp;ID or Google account); when the trial ends, an active subscription is required to keep using the app. If you do not cancel at least 24 hours before the trial ends, it converts automatically into a paid <strong>auto-renewing subscription</strong> &mdash; monthly or annual, whichever you chose &mdash; which renews automatically each period until you cancel. Pricing is shown in the App&nbsp;Store or Google&nbsp;Play and in the app before you subscribe. The <a href="/product">product page</a> lists everything included.</p>
+        <p>Yes, after the free trial. ShieldNav is one app with one subscription &mdash; there is no limited free version. New subscribers start with a <strong>7-day free trial</strong> with full access (Apple or Google decides eligibility based on your Apple&nbsp;ID or Google account); when the trial ends, an active subscription is required to keep using the app. If you do not cancel at least 24 hours before the trial ends, it converts automatically into a paid <strong>auto-renewing subscription</strong> &mdash; monthly or annual, whichever you chose &mdash; which renews automatically each period until you cancel. Pricing is shown in the App&nbsp;Store or Google&nbsp;Play and in the app before you subscribe. See <a href="/pricing">the two plans side by side</a>. The <a href="/product">product page</a> lists everything included.</p>
       </div>
 
       <div class="faq-item">
@@ -142,6 +148,144 @@
 
   </main>
 
+  <!-- FAQPage structured data: mirrors the questions and answers above word for word. Update both together. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ShieldNav?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A GPS navigation app for iPhone and Android. It gives you turn-by-turn driving directions, and it displays police-reported crime data on the same map, so you can see reported incident activity along a route or around a destination."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not just use my regular map app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your map app shows traffic. It doesn’t show the crime reported along the way. ShieldNav is full turn-by-turn navigation that shows your route options, each with the crime reported along it, so you can pick the Safest route before you leave. It has its own navigation and doesn’t work inside other map apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is ShieldNav for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drivers in the Chicagoland area who want to see the crime reported along a route, and around where they’ll park, before they go. It isn’t for you if you want an add-on for another map app (ShieldNav has its own navigation), or if you mostly drive outside Chicago, Schaumburg, Downers Grove and Hanover Park, where you’d get navigation without the crime layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download it yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on iPhone and Android. Download ShieldNav on the App Store or get it on Google Play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an Android version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ShieldNav is on Google Play for Android phones (Android 8.0 or later) and on the App Store for iPhone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the crime data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We license it from CrimeoMeter, which collects the incident reports that police departments and city governments publish on their open-data portals. CrimeoMeter never receives anything about you or your location."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How current is the data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the city. Police departments and cities publish on their own schedules — some daily, some weekly, some with a lag of several weeks. ShieldNav shows the most recent data available for a jurisdiction. It is historical data and we do not present it as a live picture of what is happening right now."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which cities are covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Crime data currently covers Chicago, Schaumburg, Downers Grove, and Hanover Park, Illinois. Navigation works everywhere HERE has maps, but the crime layer and the Safest badge only appear where we have crime data. The in-app list under Settings → Crime Coverage Cities is always current. We add cities as we validate new data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ShieldNav tell me which neighborhoods are dangerous?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and this is deliberate. ShieldNav displays historical reported incidents. It does not score neighborhoods, predict crime, or make claims about the people who live or work in an area. Reported incidents are not a complete record of what occurred, and they are not a verdict on a place. Our Crime Data Disclaimer sets out these limits and our Fair Housing position in full."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, after the free trial. ShieldNav is one app with one subscription — there is no limited free version. New subscribers start with a 7-day free trial with full access (Apple or Google decides eligibility based on your Apple ID or Google account); when the trial ends, an active subscription is required to keep using the app. If you do not cancel at least 24 hours before the trial ends, it converts automatically into a paid auto-renewing subscription — monthly or annual, whichever you chose — which renews automatically each period until you cancel. Pricing is shown in the App Store or Google Play and in the app before you subscribe. See the two plans side by side. The product page lists everything included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can subscribe and use ShieldNav as a guest. Create a free account if you want your saved places to follow you to a new phone, or to use scheduled drives, invites, and in-app feedback. If you create an account later, your subscription and saved places carry over. You must be 18 or older to use ShieldNav."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I have a code. How do I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap Have a code? on the subscription screen to redeem an App Store offer code. Our friend-referral program is paused for now."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I cancel a subscription or get a refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subscriptions are billed by the store you bought from, so both are handled there. On iPhone, cancel at Settings → [your Apple ID] → Subscriptions and request a refund at reportaproblem.apple.com. On Android, cancel in the Google Play Store app → your profile icon → Payments & subscriptions → Subscriptions and see Google Play’s refund help. See Support for details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you sell my location data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We are not a data broker and we do not run an advertising business — ShieldNav is funded entirely by subscriptions. Our Privacy Policy lists every third party that receives data and what each one gets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I delete my account and data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the app, go to Settings → tap your profile card → Delete Account. If you use ShieldNav without an account, go to Settings → Delete Guest Data. You can also email support@shieldnav.com with the subject “Delete My Account” from the address on your account (guests: include the Guest ID shown under Settings → Delete Guest Data). Requests are processed within 30 days. Deleting your data does not cancel an App Store subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who builds ShieldNav?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ShieldNav LLC, an independent software company based in the Chicagoland area. More about the company, or get in touch."
+      }
+    }
+  ]
+}
+  </script>
+
   <footer class="site-footer rich">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -153,6 +297,7 @@
           <h2>Product</h2>
           <ul>
             <li><a href="/product">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
             <li><a href="/faq">FAQ</a></li>
             <li><a href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=website&amp;mt=8" class="plausible-event-name=App+Store+Click" data-placement="footer">Download on the App Store</a></li>
             <li><a href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dweb" class="plausible-event-name=Google+Play+Click" data-placement="footer">Get it on Google Play</a></li>
