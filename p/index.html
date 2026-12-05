@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>ShieldNav — The crime map that's also your navigation</title>
+  <meta name="description" content="See the crime reported along each route before you go and pick the Safest one. Turn-by-turn navigation for Chicagoland drivers. Free 7-day trial on iPhone and Android." />
+  <link rel="canonical" href="https://shieldnav.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShieldNav" />
+  <meta property="og:title" content="ShieldNav — The crime map that's also your navigation" />
+  <meta property="og:description" content="See the crime reported along each route before you go and pick the Safest one. Turn-by-turn navigation for Chicagoland drivers. Free 7-day trial on iPhone and Android." />
+  <meta property="og:url" content="https://shieldnav.com/" />
+  <meta property="og:image" content="https://shieldnav.com/assets/images/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ShieldNav — crime-aware GPS navigation for iPhone and Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShieldNav — The crime map that's also your navigation" />
+  <meta name="twitter:description" content="See the crime reported along each route before you go and pick the Safest one. Turn-by-turn navigation for Chicagoland drivers. Free 7-day trial on iPhone and Android." />
+  <meta name="twitter:image" content="https://shieldnav.com/assets/images/og-banner.png" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <!-- HeyCatch short link for pinterest (shieldnav.com/p). A real page, so link previews get a 200 and the
+       card above instead of the 404 page. Phones go straight to /get (store redirect) carrying HeyCatch's
+       utm_source=heycatch&utm_campaign=p, which the SDK on /get reads for attribution. Desktop falls
+       through to the SDK below, which sends the visitor to the homepage with the same parameters. -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var phone = /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (phone) location.replace('/get/?utm_source=heycatch&utm_campaign=p');
+    })();
+  </script>
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+    analytics.init({
+      projectKey: 'hck_pk_xo2xuDjg2SJiLzKIyaR4BzXxSynBbBjR',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
+</head>
+<body>
+  <p style="font-family: sans-serif; text-align: center; margin-top: 30vh;"><a href="/">Continue to ShieldNav</a></p>
+</body>
+</html>
