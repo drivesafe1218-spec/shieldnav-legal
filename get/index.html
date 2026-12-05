@@ -26,6 +26,7 @@
       requestBatching: false,
       install: { framework: 'web', agent: 'claude-code' },
     });
+    window.__hcReady = true;
   </script>
 </head>
 <body>
@@ -37,10 +38,19 @@
   </main>
   <script>
     (function () {
-      var ua = navigator.userAgent || '', src = 'website-qr';
+      var ua = navigator.userAgent || '', src = 'website-qr', hc = false;
+      // HeyCatch short links (shieldnav.com/i etc.) arrive as utm_source=heycatch&utm_campaign=<letter>.
+      // Name the platform in the store campaign so App Store Connect and the tap counter can tell them apart.
+      var HC = { f: 'facebook', h: 'threads', i: 'instagram', l: 'linkedin', n: 'newsbreak', p: 'pinterest',
+                 q: 'qr', r: 'reddit', t: 'tiktok', x: 'x', y: 'youtube' };
       try {
-        var v = new URLSearchParams(location.search).get('utm_source');
-        if (v && /^[A-Za-z0-9_-]{1,40}$/.test(v)) src = v;
+        var qs = new URLSearchParams(location.search);
+        var v = qs.get('utm_source');
+        if (v === 'heycatch') {
+          hc = true;
+          var c = qs.get('utm_campaign') || '';
+          src = 'hc-' + (HC[c] || (/^[a-z0-9]$/.test(c) ? c : 'link'));
+        } else if (v && /^[A-Za-z0-9_-]{1,40}$/.test(v)) src = v;
       } catch (e) {}
       var android = /Android/i.test(ua);
       var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -64,7 +74,16 @@
           post({ e: 'visit' });
           post({ e: 'tap', s: android ? 'googleplay' : 'appstore', p: 'get-redirect' });
         }
-        setTimeout(function () { location.replace(go); }, 150);
+        if (!hc) { setTimeout(function () { location.replace(go); }, 150); return; }
+        // Short-link visit: give the HeyCatch SDK time to load and send its pageview (which carries the
+        // short-link attribution) before leaving for the store. Never wait more than 2.5 s.
+        var t0 = Date.now(), left = false;
+        var leave = function () { if (!left) { left = true; location.replace(go); } };
+        (function wait() {
+          if (window.__hcReady) return setTimeout(leave, 600);
+          if (Date.now() - t0 > 2500) return leave();
+          setTimeout(wait, 50);
+        })();
         return;
       }
       // Desktop: keep the same source on the badge links shown below.
