@@ -50,6 +50,7 @@
 .home-hero { background: var(--dark); color: var(--on-dark); padding: 24px 20px 48px; overflow: hidden;
   background-image: radial-gradient(600px 420px at 80% 30%, rgba(11,117,194,0.28), transparent 70%); }
 .home-hero-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.home-hero-eyebrow { margin: 0 0 10px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-on-dark); }
 .home-hero h1 {
   font-family: 'Sora', sans-serif; font-weight: 800;
   font-size: clamp(1.95rem, 8vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em;
@@ -205,6 +206,7 @@
 .proof-rating a span { color: #FFC94D; }
 .proof-sub { display: block; color: var(--on-dark-3); font-size: 0.85rem; }
 .proof-rating a + .proof-sub { margin-top: -6px; }
+.proof-rate a { color: var(--blue-on-dark); display: inline-block; padding: 10px 2px; }
 .proof-social a { color: var(--blue-on-dark); display: inline-block; padding: 10px 4px; }
 @media (min-width: 821px) {
   .reviews { padding: 24px 32px 104px; }

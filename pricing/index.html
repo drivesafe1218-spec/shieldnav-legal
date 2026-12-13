@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6809643112" />
-  <title>Pricing — ShieldNav</title>
+  <title>ShieldNav Pricing: Free 7-Day Trial, Monthly or Annual</title>
   <meta name="description" content="ShieldNav costs $3.99 a month or $29.99 a year (save 37% with annual). Both plans include everything and start with a free 7-day trial on iPhone and Android." />
   <link rel="canonical" href="https://shieldnav.com/pricing/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ShieldNav" />
-  <meta property="og:title" content="Pricing — ShieldNav" />
+  <meta property="og:title" content="ShieldNav Pricing: Free 7-Day Trial, Monthly or Annual" />
   <meta property="og:description" content="ShieldNav costs $3.99 a month or $29.99 a year (save 37% with annual). Both plans include everything and start with a free 7-day trial on iPhone and Android." />
   <meta property="og:url" content="https://shieldnav.com/pricing/" />
   <meta property="og:image" content="https://shieldnav.com/assets/images/og-banner.png" />
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ShieldNav — crime-aware GPS navigation for iPhone and Android" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pricing — ShieldNav" />
+  <meta name="twitter:title" content="ShieldNav Pricing: Free 7-Day Trial, Monthly or Annual" />
   <meta name="twitter:description" content="ShieldNav costs $3.99 a month or $29.99 a year (save 37% with annual). Both plans include everything and start with a free 7-day trial on iPhone and Android." />
   <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
@@ -41,6 +41,7 @@
     .plan-grid { margin: 8px 0 28px; }
     .plan-grid .tier-card { display: flex; flex-direction: column; }
     .plan-flag { display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--blue); border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+    .plan-flag-rec { background: #0f9d58; margin-bottom: 6px; }
     .plan-cta { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .plan-cta a { display: inline-flex; }
     .plan-cta img { display: block; height: 44px; width: auto; }
@@ -62,6 +63,42 @@
       requestBatching: false,
       install: { framework: 'web', agent: 'claude-code' },
     });
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://shieldnav.com/#organization",
+      "name": "ShieldNav LLC",
+      "url": "https://shieldnav.com/",
+      "logo": "https://shieldnav.com/assets/images/apple-touch-icon.png",
+      "email": "support@shieldnav.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "IN",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://apps.apple.com/us/app/shieldnav/id6809643112",
+        "https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav",
+        "https://www.facebook.com/profile.php?id=61595056809132",
+        "https://www.instagram.com/shieldnavapp/",
+        "https://x.com/shieldnavLLC"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://shieldnav.com/pricing/#webpage",
+      "url": "https://shieldnav.com/pricing/",
+      "name": "ShieldNav Pricing: Free 7-Day Trial, Monthly or Annual",
+      "publisher": {
+        "@id": "https://shieldnav.com/#organization"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -109,6 +146,7 @@
           <div class="plan-cta"><a class="plausible-event-name=App+Store+Click" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=website&amp;mt=8" data-placement="pricing-monthly"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy" /></a> <a class="plausible-event-name=Google+Play+Click" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dweb" data-placement="pricing-monthly"><img src="/assets/images/google-play-badge.png" alt="Get it on Google Play" width="148" height="44" loading="lazy" /></a></div>
         </div>
         <div class="tier-card premium">
+          <span class="plan-flag plan-flag-rec">Recommended</span>
           <span class="plan-flag">Save 37% with annual</span>
           <p class="tier-name">Annual</p>
           <p class="plan-price">$29.99<span>/year</span></p>
@@ -146,7 +184,7 @@
     <section>
       <h2>What both plans include</h2>
       <ul>
-        <li>Three route options every trip, each with the crime reported along it</li>
+        <li>Route options every trip, labeled like Safest and Fastest, each with the crime reported along it</li>
         <li>Parking Safety: the crime reported around your drop-off, before you arrive</li>
         <li>Crime Radar while you drive &mdash; incident type, date, and block-level location</li>
         <li>Turn-by-turn voice navigation with automatic rerouting</li>
@@ -172,7 +210,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/assets/images/shieldnav_logo-176.webp" alt="ShieldNav" class="footer-logo" width="36" height="36" loading="lazy" />
-          <p>The crime map that&rsquo;s also your navigation, for iPhone and Android. Built and operated by ShieldNav&nbsp;LLC, an independent software company in the Chicagoland area.</p>
+          <p><strong>Smarter Routing. Safer Arrivals.</strong> The crime map that&rsquo;s also your navigation, for iPhone and Android. Built and operated by ShieldNav&nbsp;LLC, an independent software company in the Chicagoland area.</p>
         </div>
         <div class="footer-col">
           <h2>Product</h2>
