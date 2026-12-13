@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6809643112" />
+  <title>Crime-Aware Navigation: How It Works for Chicagoland Drivers</title>
+  <meta name="description" content="Crime-aware navigation is turn-by-turn GPS that shows the crime reported along each route option before you leave. How ShieldNav does it, where the data comes from, and what it does not do." />
+  <link rel="canonical" href="https://shieldnav.com/guides/crime-aware-navigation/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ShieldNav" />
+  <meta property="og:title" content="Crime-Aware Navigation: How It Works for Chicagoland Drivers" />
+  <meta property="og:description" content="Crime-aware navigation is turn-by-turn GPS that shows the crime reported along each route option before you leave. How ShieldNav does it, where the data comes from, and what it does not do." />
+  <meta property="og:url" content="https://shieldnav.com/guides/crime-aware-navigation/" />
+  <meta property="og:image" content="https://shieldnav.com/assets/images/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ShieldNav — crime-aware GPS navigation for iPhone and Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crime-Aware Navigation: How It Works for Chicagoland Drivers" />
+  <meta name="twitter:description" content="Crime-aware navigation is turn-by-turn GPS that shows the crime reported along each route option before you leave. How ShieldNav does it, where the data comes from, and what it does not do." />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/brand.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Crime-Aware Navigation: How It Works for Chicagoland Drivers",
+      "description": "Crime-aware navigation is turn-by-turn GPS that shows the crime reported along each route option before you leave. How ShieldNav does it, where the data comes from, and what it does not do.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shieldnav.com/author/the-shieldnav-team/#person",
+        "name": "The ShieldNav Team",
+        "url": "https://shieldnav.com/author/the-shieldnav-team/",
+        "jobTitle": "Founder, ShieldNav",
+        "description": "ShieldNav's solo founder, a lifelong Chicagoland local.",
+        "sameAs": [
+          "https://x.com/shieldnavLLC",
+          "https://www.instagram.com/shieldnavapp/",
+          "https://www.tiktok.com/@shieldnav.app",
+          "https://www.youtube.com/@ShieldNav",
+          "https://www.facebook.com/profile.php?id=61595056809132"
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "@id": "https://shieldnav.com/#organization",
+          "name": "ShieldNav",
+          "url": "https://shieldnav.com/"
+        }
+      },
+      "publisher": {
+        "@id": "https://shieldnav.com/#organization"
+      },
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shieldnav.com/guides/crime-aware-navigation/"
+      },
+      "image": "https://shieldnav.com/assets/images/og-banner.png"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://shieldnav.com/#organization",
+      "name": "ShieldNav LLC",
+      "url": "https://shieldnav.com/",
+      "logo": "https://shieldnav.com/assets/images/apple-touch-icon.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://shieldnav.com/guides/crime-aware-navigation/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is crime-aware navigation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn-by-turn GPS navigation that also shows the crime reported along each route option, so you can compare routes before you leave."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which areas does ShieldNav cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crime data covers Chicago, Schaumburg, Downers Grove and Hanover Park, Illinois. Navigation works anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it show the safest route?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ShieldNav labels your route options, for example Safest and Fastest, based on the crime reported along each one. It shows reported history and doesn&rsquo;t guarantee safety."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ShieldNav on Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ShieldNav is on iPhone and Android, with a free 7-day trial."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- HeyCatch analytics (https://heycatch.ai/agents.md): pinned to the latest stable SDK -->
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+    analytics.init({
+      projectKey: 'hck_pk_xo2xuDjg2SJiLzKIyaR4BzXxSynBbBjR',
+      site: 'landing',
+      requestBatching: false,
+      install: { framework: 'web', agent: 'claude-code' },
+    });
+  </script>
+  <style>
+    .vs-table th[scope="row"] { background: transparent; color: var(--text-1); font-weight: 600; }
+    .vs-table td, .vs-table th { border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav class="site-nav full">
+    <a href="/" class="nav-logo">
+      <img src="/assets/images/shieldnav_logo_icon-84.webp" width="28" height="28" alt="" />
+      <span class="nav-brand">ShieldNav</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+    <div class="nav-links" id="site-nav-links">
+      <a href="/product">Product</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/support">Support</a>
+      <a href="/legal">Legal</a>
+      <a href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=web-guides&amp;mt=8" class="nav-badge plausible-event-name=App+Store+Click" data-placement="nav"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="105" height="35" /></a>
+    </div>
+  </nav>
+
+    <header class="page-hero">
+    <h1>Crime-aware navigation: how it works for Chicagoland drivers</h1>
+    <p class="meta">By <a href="/author/the-shieldnav-team/" rel="author" style="color:inherit;text-decoration:underline;">The ShieldNav Team</a> &middot; Last checked December 13, 2026</p>
+  </header>
+
+  <main id="main" class="content-wrap narrow">
+
+    <p>Crime-aware navigation is turn-by-turn GPS that also shows the crime reported along the way. Instead of only asking &ldquo;which route is fastest?&rdquo;, it answers a second question before you leave: what has been reported along each route? ShieldNav is a crime-aware navigation app for Chicagoland drivers, on iPhone and Android.</p>
+
+    <section id="how-it-works">
+      <h2>How it works in ShieldNav</h2>
+      <ol>
+        <li><strong>Search your destination.</strong> ShieldNav finds your route options, labeled like Safest and Fastest.</li>
+        <li><strong>Compare the routes.</strong> Each one shows its ETA, traffic delay and the number of crime incidents recently reported along it.</li>
+        <li><strong>Tap any incident.</strong> See what was reported, when, and how close it was to your path.</li>
+        <li><strong>Check the parking area.</strong> Parking Safety shows the crime reported around your drop-off before you arrive.</li>
+        <li><strong>Drive.</strong> Full turn-by-turn voice navigation, with avoid highways or tolls, and Crime Radar keeps you aware of nearby reported incidents while you drive.</li>
+      </ol>
+    </section>
+
+    <section id="data">
+      <h2>Where the crime data comes from</h2>
+      <p>ShieldNav uses incidents that police departments report and publish as open data. Today that covers Chicago, Schaumburg, Downers Grove and Hanover Park, Illinois. Navigation works anywhere; outside those cities you get directions without the crime layer. Each city publishes on its own schedule, so the newest incidents can take a few days to appear. The <a href="/crime-disclaimer">Crime Data Disclaimer</a> lists every source.</p>
+    </section>
+
+    <section id="vs-alerts">
+      <h2>How it differs from crime maps and alert apps</h2>
+      <div class="table-scroll">
+        <table class="vs-table">
+          <thead><tr><th scope="col"></th><th scope="col">Crime-aware navigation</th><th scope="col">Crime map</th><th scope="col">Alert app</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">When you see it</th><td>Before you leave, on your route</td><td>When you go and look it up</td><td>After something happens nearby</td></tr>
+            <tr><th scope="row">Tied to your drive</th><td>Yes, per route option</td><td>No</td><td>Sometimes, by location</td></tr>
+            <tr><th scope="row">Directions included</th><td>Yes, turn-by-turn</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>What it doesn&rsquo;t do</h2>
+      <p>Crime-aware navigation shows reported history. It doesn&rsquo;t predict crime, rate neighborhoods or guarantee safety. It gives you the facts so you can choose the route you feel good about. Comparing apps? Read <a href="/guides/shieldnav-vs-google-maps/">ShieldNav vs Google Maps</a> and <a href="/guides/shieldnav-vs-waze/">ShieldNav vs Waze</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Questions drivers ask</h2>
+      <h3>What is crime-aware navigation?</h3>
+      <p>Turn-by-turn GPS navigation that also shows the crime reported along each route option, so you can compare routes before you leave.</p>
+      <h3>Which areas does ShieldNav cover?</h3>
+      <p>Crime data covers Chicago, Schaumburg, Downers Grove and Hanover Park, Illinois. Navigation works anywhere.</p>
+      <h3>Does it show the safest route?</h3>
+      <p>ShieldNav labels your route options, for example Safest and Fastest, based on the crime reported along each one. It shows reported history and doesn&rsquo;t guarantee safety.</p>
+      <h3>Is ShieldNav on Android?</h3>
+      <p>Yes. ShieldNav is on iPhone and Android, with a free 7-day trial.</p>
+    </section>
+
+    <section id="get">
+      <h2>Get ShieldNav</h2>
+      <p>See the crime reported along your route before your next drive.</p>
+      <div class="hero-actions" style="justify-content:flex-start">
+        <a class="store-badge plausible-event-name=App+Store+Click" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=web-guides&amp;mt=8" data-placement="category-crime-aware"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" /></a>
+        <a class="store-badge play-badge plausible-event-name=Google+Play+Click" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dweb-guides%26utm_medium%3Dorganic" data-placement="category-crime-aware"><img src="/assets/images/google-play-badge.png" alt="Get it on Google Play" width="168" height="50" /></a>
+      </div>
+      <p>Free 7-day trial on iPhone and Android. See <a href="/pricing">pricing</a>.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer rich">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/images/shieldnav_logo-176.webp" alt="ShieldNav" class="footer-logo" width="36" height="36" loading="lazy" />
+          <p><strong>Smarter Routing. Safer Arrivals.</strong> The crime map that&rsquo;s also your navigation, for iPhone and Android. Built and operated by ShieldNav&nbsp;LLC, an independent software company in the Chicagoland area.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/product">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=web-guides&amp;mt=8" class="plausible-event-name=App+Store+Click" data-placement="footer">Download on the App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dweb-guides%26utm_medium%3Dorganic" class="plausible-event-name=Google+Play+Click" data-placement="footer">Get it on Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/support">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/crime-disclaimer">Crime Data Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>&copy; 2026 ShieldNav&nbsp;LLC. All rights reserved.</p>
+        <p>Chicagoland area, United States &nbsp;&middot;&nbsp; <a href="mailto:support@shieldnav.com">support@shieldnav.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/events.js" defer></script>
+  <!-- Cloudflare Web Analytics: cookie-free visit counts (Privacy Policy 10.5) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a5c2850441aa4bb6b1b0225f6e36e26d"}'></script>
+</body>
+</html>

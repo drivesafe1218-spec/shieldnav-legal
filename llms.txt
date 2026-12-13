@@ -5,7 +5,7 @@
 ShieldNav shows historical, police-reported crime data. It does not predict crime, score neighborhoods, or guarantee safety.
 
 Key facts:
-- Every trip gets three route options (Safest, Fastest and an Alternative), each with its ETA, traffic delay and the number of crime incidents reported along it.
+- Route options every trip (labeled, e.g. Safest and Fastest), each with its ETA, traffic delay and the number of crime incidents reported along it.
 - Tap any incident to see what was reported, when, and how close it was to the route.
 - Parking Safety checks the crime reported around your drop-off before you arrive.
 - Crime Radar keeps you aware of nearby reported incidents while you drive.
@@ -33,6 +33,8 @@ Key facts:
 - [United Center parking](https://shieldnav.com/guides/united-center-parking/)
 - [Wrigley Field parking](https://shieldnav.com/guides/wrigley-field-parking/)
 - [ShieldNav vs Waze: what each app shows before you leave](https://shieldnav.com/guides/shieldnav-vs-waze/)
+- [ShieldNav vs Google Maps: what each app shows before you leave](https://shieldnav.com/guides/shieldnav-vs-google-maps/)
+- [Crime-aware navigation: how it works for Chicagoland drivers](https://shieldnav.com/guides/crime-aware-navigation/)
 
 ## Download
 
