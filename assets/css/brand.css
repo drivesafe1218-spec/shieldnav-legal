@@ -818,3 +818,8 @@ a.hub-card.primary p { color: rgba(255,255,255,0.88); }
 
 /* The skip link's shadow must not bleed into view while it is parked off-screen. */
 .skip-link:not(:focus) { box-shadow: none; }
+
+/* App screenshot inside guides and site pages (SEO audit: substantive image with alt text) */
+.guide-shot { margin: 24px auto 32px; max-width: 280px; text-align: center; }
+.guide-shot img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+.guide-shot figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.45; opacity: 0.8; }
