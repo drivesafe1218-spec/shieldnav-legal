@@ -1,0 +1,7 @@
+# Deploy: npx wrangler deploy   (from this folder)
+# Key:    npx wrangler secret put HEYCATCH_API_KEY, or Cloudflare dashboard >
+#         Workers & Pages > sn-blog > Settings > Variables and Secrets (type: Secret).
+name = "sn-blog"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

@@ -1,0 +1,86 @@
+/* ShieldNav blog (/blog/ and /blog/<slug>): HeyCatch articles in the site's
+   own look. Builds on brand.css (page-hero, content-wrap, toc, table-scroll). */
+
+.page-hero .meta a { color: inherit; text-decoration: underline; }
+
+.blog-empty { color: var(--text-2); padding: 36px 0; text-align: center; }
+
+/* ── Index ── */
+.blog-list { list-style: none; padding: 28px 0 0; margin: 0; }
+.blog-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.15s;
+}
+.blog-list li:hover { box-shadow: var(--shadow-hover); }
+.blog-list h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+.blog-list h2 a { color: var(--text-1); text-decoration: none; }
+.blog-list h2 a:hover { color: var(--blue); }
+.blog-list .meta { font-size: 0.85rem; color: var(--text-3); margin: 0; }
+
+/* ── Article ── */
+.blog-article { padding-top: 32px; }
+.blog-hero-img { width: 100%; height: auto; border-radius: var(--r-card); margin-bottom: 28px; }
+.blog-body > :first-child { margin-top: 0; }
+.blog-body h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue-light);
+  padding-bottom: 10px;
+  margin: 44px 0 20px;
+  scroll-margin-top: 80px;
+}
+.blog-body h3 { font-size: 1rem; font-weight: 600; margin: 22px 0 8px; color: var(--text-1); }
+.blog-body h4 { font-size: 0.95rem; font-weight: 600; margin: 18px 0 6px; }
+.blog-body p { margin-bottom: 14px; }
+.blog-body ul, .blog-body ol { padding-left: 22px; margin-bottom: 14px; }
+.blog-body li { margin: 6px 0; }
+.blog-body a { color: var(--blue); }
+.blog-body a:hover { color: var(--blue-hover); }
+.blog-body blockquote {
+  border-left: 4px solid var(--blue);
+  background: var(--blue-light);
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 20px 0;
+  color: var(--text-2);
+}
+.blog-body blockquote p:last-child { margin-bottom: 0; }
+.blog-body code {
+  font-size: 0.9em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.blog-body img { max-width: 100%; height: auto; }
+.blog-body .toc { margin: 28px 0 40px; }
+.blog-body .toc h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0 0 12px;
+  border: none;
+  padding: 0;
+}
+.blog-body .toc a { text-decoration: none; }
+.blog-body .toc a:hover { text-decoration: underline; }
+/* Key takeaways: the first, id-less h2 and its list. */
+.blog-body > h2:first-child:not([id]) { margin-top: 0; }
+.blog-cta { margin-top: 56px; }
+
+@media (max-width: 640px) {
+  .blog-list li { padding: 16px 18px; }
+}
