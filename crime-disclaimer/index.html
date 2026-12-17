@@ -94,7 +94,7 @@
 
 <header class="page-hero">
   <h1>Crime Data Disclaimer</h1>
-  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: December 13, 2026</p>
+  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: December 17, 2026</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
@@ -123,7 +123,7 @@
 
   <section id="s1">
     <h2>1. What Crime Data Is</h2>
-    <p>ShieldNav displays crime incident data that comes from city open-data portals published by city governments and police departments and, for some cities, from a licensed data provider, <a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a>. The sources for each city are listed in <a href="#s3">Data Sources by City</a>. This data includes reported incidents such as theft, assault, burglary, vandalism, and other offenses as classified by local law enforcement agencies.</p>
+    <p>ShieldNav displays crime incident data that comes from city open-data portals published by city governments and police departments. The sources for each city are listed in <a href="#s3">Data Sources by City</a>. This data includes reported incidents such as theft, assault, burglary, vandalism, and other offenses as classified by local law enforcement agencies.</p>
     <p>Crime data is used to:</p>
     <ul>
       <li>Display incident markers on the map</li>
@@ -135,7 +135,7 @@
 
   <section id="s2">
     <h2>2. Data Sources and Limitations</h2>
-    <p>ShieldNav obtains crime incident data from city open-data portals and from a licensed provider, CrimeoMeter. Current coverage is listed in the app under Settings &rsaquo; Data sources and in <a href="#s3">Data Sources by City</a> below. This data has significant inherent limitations:</p>
+    <p>ShieldNav obtains crime incident data from city and county open-data portals. Current coverage is listed in the app under Settings &rsaquo; Data sources and in <a href="#s3">Data Sources by City</a> below. This data has significant inherent limitations:</p>
     <ul>
       <li><strong>Underreporting:</strong> Many crimes, particularly domestic violence, sexual assault, and hate crimes, are chronically underreported to law enforcement. The absence of reported incidents does not mean an area is free of crime.</li>
       <li><strong>Reporting delays:</strong> Data is published on a lag. Incidents from the past 24–72 hours (or longer) may not yet appear in our data feed.</li>
@@ -153,7 +153,7 @@
 
   <section id="s3">
     <h2>3. Data Sources by City</h2>
-    <p>Each city's crime data comes from the source below, under the license or terms shown. The credit in the last column is the attribution the app displays wherever that city's data appears. Until Chicago moves to the City of Chicago Data Portal, Chicago data may still be supplied through CrimeoMeter.</p>
+    <p>Each city's crime data comes from the source below, under the license or terms shown. The credit in the last column is the attribution the app displays wherever that city's data appears.</p>
     <div class="table-scroll">
       <table>
         <thead>
@@ -312,13 +312,6 @@
             <td>CC0 1.0</td>
             <td>Hartford Police Department, City of Hartford</td>
           </tr>
-          <!-- data-city="crimeometer-il" -->
-          <tr data-city="crimeometer-il">
-            <td>Schaumburg, Downers Grove, Hanover Park, IL</td>
-            <td><a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a></td>
-            <td>Licensed</td>
-            <td>Crime data provided by CrimeoMeter.</td>
-          </tr>
         </tbody>
       </table>
     </div>
@@ -341,6 +334,18 @@
           </tr>
         </thead>
         <tbody>
+          <tr data-city="atlanta">
+            <td>Atlanta, GA</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=774475034b694ce68b6d2e887aa96544" target="_blank" rel="noopener">Atlanta Police Department Crime Data (APD open data)</a></td>
+            <td>Free to use with no restrictions (written permission from the Atlanta Police Department, December 2026); not used to recreate official reports</td>
+            <td>Atlanta Police Department, City of Atlanta Open Data</td>
+          </tr>
+          <tr data-city="newyork">
+            <td>New York, NY</td>
+            <td><a href="https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Current-Year-To-Date-/5uac-w243" target="_blank" rel="noopener">NYC Open Data (NYPD Complaint Data, Current and Historic)</a></td>
+            <td>No restrictions on use (NYC Administrative Code &sect;&nbsp;23-502(d)); <a href="https://www.nyc.gov/html/data/terms.html" target="_blank" rel="noopener">NYC Open Data Terms of Use</a></td>
+            <td>New York City Police Department (NYPD) via NYC Open Data</td>
+          </tr>
           <tr data-city="longbeach">
             <td>Long Beach, CA</td>
             <td><a href="https://www.arcgis.com/home/item.html?id=db3defed7a894a6088b98ec16b4b5dfa" target="_blank" rel="noopener">City of Long Beach GeoHub (Police Crime Mapping)</a></td>
@@ -414,6 +419,10 @@
     <h3 id="tacoma-disclaimer">City of Tacoma</h3>
     <p>As required by the City of Tacoma&#x27;s open data terms:</p>
     <p>The information and data made available here has been modified for use from its original source, which is the City of Tacoma. The City of Tacoma makes no claims as to the completeness, accuracy, or timeliness of any information and data contained in this application; makes no representation of any kind, including, but not limited to, warranty of the accuracy or fitness for a particular use; nor are any such warranties to be implied or inferred with respect to the information or data furnished herein. The information and data is subject to change without notice. It is understood that the information and data contained in the web site is being used at user’s own risk.</p>
+
+    <h3 id="nyc-disclaimer">City of New York</h3>
+    <p>As stated in the NYC Open Data Terms of Use:</p>
+    <p>The City of New York does not warranty the completeness, accuracy, content, or fitness for any particular purpose or use of any public data set made available on the NYC Open Data Portal.</p>
 
     <h3 id="everett-disclaimer">City of Everett</h3>
     <p>As required by the City of Everett&#x27;s open data terms of use:</p>
@@ -512,7 +521,7 @@
       <li><strong>Sometimes there is no Safest:</strong> If every route comes back clean, or too little was checked to call one safer, no route gets the badge.</li>
     </ul>
     <p>ShieldNav does not give neighborhoods, streets, or routes a safety score. The Safest and Fastest badges are the only safety signal in the app. The comparison uses only the type, location, and date of reported incidents &mdash; never the demographics of an area or its residents. Reported crime reflects which crimes are reported and where police patrol, not just where crime happens, so treat the comparison as one input, not a verdict on an area. This methodology may change over time; the in-app guide (Settings &rsaquo; How ShieldNav works) always describes the current version.</p>
-    <p><strong>Data sources and cleaning:</strong> For cities that publish open data, ShieldNav imports the published incident records daily and cleans them before use. Each offense is mapped to a standard FBI NIBRS category so that different cities can be compared, victim, suspect, and officer details are removed, and apartment and unit numbers are removed from addresses. Up to 12 months of history is shown in the app; older cleaned records are kept in an archive on our servers so we can check and correct our data. Where a city publishes only a block address, ShieldNav uses the U.S. Census Bureau Geocoder to place it on the map at an approximate point. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. For cities supplied by CrimeoMeter, incident data is licensed from <a href="https://www.crimeometer.com" target="_blank" rel="noopener">CrimeoMeter</a>, which collects incident reports published by police departments and city open-data portals.</p>
+    <p><strong>Data sources and cleaning:</strong> For cities that publish open data, ShieldNav imports the published incident records daily and cleans them before use. Each offense is mapped to a standard FBI NIBRS category so that different cities can be compared, victim, suspect, and officer details are removed, and apartment and unit numbers are removed from addresses. Up to 12 months of history is shown in the app; older cleaned records are kept in an archive on our servers so we can check and correct our data. Where a city publishes only a block address, ShieldNav uses the U.S. Census Bureau Geocoder to place it on the map at an approximate point. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
     <p><strong>Data attribution:</strong> ShieldNav does not claim ownership of the underlying incident data. Each source is credited in the app wherever its data appears, and the sources, licenses, and credits are listed in <a href="#s3">Data Sources by City</a>.</p>
   </section>
 
