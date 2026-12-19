@@ -26,6 +26,8 @@
       requestBatching: false,
       install: { framework: 'web', agent: 'claude-code' },
     });
+    window.__hcAnalytics = analytics;
+    if (window.__snTap) analytics.trackEvent('download_clicked', window.__snTap);
     window.__hcReady = true;
   </script>
 </head>
@@ -73,6 +75,7 @@
           };
           post({ e: 'visit' });
           post({ e: 'tap', s: android ? 'googleplay' : 'appstore', p: 'get-redirect' });
+          window.__snTap = { store: android ? 'googleplay' : 'appstore', placement: 'get-redirect', source: src };
         }
         if (!hc) { setTimeout(function () { location.replace(go); }, 150); return; }
         // Short-link visit: give the HeyCatch SDK time to load and send its pageview (which carries the

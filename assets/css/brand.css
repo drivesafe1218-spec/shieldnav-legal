@@ -823,3 +823,8 @@ a.hub-card.primary p { color: rgba(255,255,255,0.88); }
 .guide-shot { margin: 24px auto 32px; max-width: 280px; text-align: center; }
 .guide-shot img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
 .guide-shot figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.45; opacity: 0.8; }
+
+/* Closing call to action on content pages (product, pricing, FAQ) */
+.page-cta { text-align: center; border-top: 1px solid var(--line, #e3e7ee); margin-top: 40px; padding-top: 28px; }
+.page-cta h2 { border: 0; padding: 0; margin: 0 0 8px; }
+.page-cta p { margin: 0 auto 6px; max-width: 34em; }

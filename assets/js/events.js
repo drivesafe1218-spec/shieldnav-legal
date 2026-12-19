@@ -102,7 +102,13 @@
     if (lastTap && now - lastTap < 1500) return;
     lastTap = now;
     visit();
-    send({ e: 'tap', s: a.href.indexOf('apps.apple.com') > -1 ? 'appstore' : 'googleplay',
-      p: a.getAttribute('data-placement') || 'other' });
+    var store = a.href.indexOf('apps.apple.com') > -1 ? 'appstore' : 'googleplay';
+    var placement = a.getAttribute('data-placement') || 'other';
+    send({ e: 'tap', s: store, p: placement });
+    // Same tap as a HeyCatch business event, so HeyCatch can count a download intent as the
+    // site's conversion (its "Send a success event" fix). Only the store and the button's place.
+    try {
+      if (window.__hcAnalytics) window.__hcAnalytics.trackEvent('download_clicked', { store: store, placement: placement });
+    } catch (e) {}
   }, true);
 })();
