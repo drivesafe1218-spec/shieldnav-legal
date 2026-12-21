@@ -16,14 +16,14 @@
 // "Download" button. The homepage ships both in its HTML so they exist at first
 // paint; every other marketing page gets them from here. No JS: the page's own
 // App Store badge is the fallback. Skipped on privacy, terms, legal,
-// crime-disclaimer, waitlist and 404. Runs BEFORE the ct=meta-ads rewrite below
+// crime-disclaimer, waitlist and 404. /pricing/ added 2026-12-21 (HeyCatch Product fix). Runs BEFORE the ct=meta-ads rewrite below
 // so the injected links get rewritten too.
 (function () {
   var APP_URL = 'https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&ct=website&mt=8';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb';
   var isAndroid = /Android/i.test(navigator.userAgent);
   var path = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '') || '/';
-  if (!/^\/(product|about|faq|support|contact)?$/.test(path)) return;
+  if (!/^\/(product|pricing|about|faq|support|contact)?$/.test(path)) return;
   document.body.classList.add('has-dl-bar');
 
   var nav = document.querySelector('.site-nav.full .nav-links');
