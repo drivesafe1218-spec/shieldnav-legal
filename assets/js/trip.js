@@ -105,14 +105,14 @@ function render() {
 }
 
 function renderIncidents() {
-  const { pins = [], sources = [] } = trip.incidents || {};
+  const { pins = [], sources = [], days } = trip.incidents || {};
   // Finding none is not shown: it can also mean nobody publishes data for this road.
   $('incidents').hidden = !pins.length;
   if (!pins.length) return;
   const count = pins.reduce((sum, pin) => sum + pin[2], 0);
-  setText('incident-count', count === 1
-    ? '1 reported incident along the route ahead'
-    : count.toLocaleString() + ' reported incidents along the route ahead');
+  const period = !days ? '' : ' in the last ' + (days < 60 ? days + ' days' : Math.round(days / 30.4) + ' months');
+  setText('incident-count', (count === 1 ? '1 reported incident' : count.toLocaleString() + ' reported incidents') +
+    ' along the route ahead' + period);
   setText('source', sources.length ? (sources.length === 1 ? 'Source: ' : 'Sources: ') + sources.join(', ') : 'Data sources');
 }
 
@@ -436,6 +436,10 @@ async function createMap() {
     document.body.setAttribute('data-nomap', '');
     endMap();
   });
+  m.setMissingStyleImageResolver((id) => {
+    const pin = id.match(/^pin-(\d+)-(\d)-(\d)$/);
+    if (pin && !m.hasImage(id)) m.addImage(id, incidentImage(...pin.slice(1).map(Number)), { pixelRatio: 3 });
+  });
   // Only a person moving the map stops it following; our own camera moves have no originalEvent.
   m.on('movestart', (e) => {
     if (!e.originalEvent) return;
@@ -585,7 +589,7 @@ function incidentImage(count, common, worst) {
     ctx.stroke();
     if (worst > 1) shape(worst, mid + r * 0.85, mid - r * 0.85, mid * 0.34 / (worst === 3 ? 1.22 : 1.18), worst === common ? 0.88 : 1);
     ctx.fillStyle = common === 3 ? '#fff' : '#000';
-    ctx.font = '700 ' + (count > 99 ? 19 : 25) + 'px Inter, sans-serif';
+    ctx.font = '700 ' + (count > 99 ? 22 : 26) + 'px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(count > 99 ? '99+' : String(count), mid, mid + 1);
@@ -596,21 +600,38 @@ function incidentImage(count, common, worst) {
 function drawIncidents() {
   if (!map || !trip || trip.status !== 'live' || !map.getSource('route')) return;
   const pins = (trip.incidents && trip.incidents.pins) || [];
-  const features = pins.map(([lat, lng, count, common, worst]) => {
-    const image = [Math.min(count, 100), common, worst].join('-');
-    if (!map.hasImage(image)) map.addImage(image, incidentImage(count, common, worst), { pixelRatio: 3 });
-    return { type: 'Feature', properties: { image, worst }, geometry: { type: 'Point', coordinates: [lng, lat] } };
-  });
-  const data = { type: 'FeatureCollection', features };
+  const data = {
+    type: 'FeatureCollection',
+    features: pins.map(([lat, lng, count, common, worst]) => ({
+      type: 'Feature', properties: { count, common, worst }, geometry: { type: 'Point', coordinates: [lng, lat] },
+    })),
+  };
   const source = map.getSource('incidents');
   if (source) { source.setData(data); return; }
-  map.addSource('incidents', { type: 'geojson', data });
+
+  // Zoomed out, neighbors are drawn as one so the route stays visible. At street level the pins are
+  // the app's own.
+  const ofSeverity = (n) => ['+', ['case', ['==', ['get', 'common'], n], ['get', 'count'], 0]];
+  map.addSource('incidents', {
+    type: 'geojson', data, cluster: true, clusterRadius: 44, clusterMaxZoom: 15,
+    clusterProperties: {
+      count: ['+', ['get', 'count']],
+      worst: ['max', ['get', 'worst']],
+      severe: ofSeverity(3), moderate: ofSeverity(2), minor: ofSeverity(1),
+    },
+  });
+  const common = ['case',
+    ['!', ['has', 'cluster']], ['get', 'common'],
+    ['all', ['>=', ['get', 'severe'], ['get', 'moderate']], ['>=', ['get', 'severe'], ['get', 'minor']]], 3,
+    ['>=', ['get', 'moderate'], ['get', 'minor']], 2,
+    1];
   map.addLayer({
     id: 'incidents', type: 'symbol', source: 'incidents',
     layout: {
-      'icon-image': ['get', 'image'], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+      // Drawn on demand by the missing image resolver.
+      'icon-image': ['concat', 'pin-', ['min', ['get', 'count'], 100], '-', common, '-', ['get', 'worst']],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-padding': 0,
       'symbol-sort-key': ['get', 'worst'],
-      'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 13, 1],
     },
   });
 }
