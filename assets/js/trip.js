@@ -212,6 +212,8 @@ async function changePush(on) {
     note('Notifications are blocked for this site. Allow them in your browser’s settings, then try again.');
     return;
   }
+  // A browser's first ever alert can take half a minute to set up.
+  if (on) note('Setting up the alert. Keep this page open until it’s done.');
   await navigator.serviceWorker.register('/trip/sw.js', { scope: '/trip/' });
   const worker = await navigator.serviceWorker.ready;
   const subscription = await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ALERT_KEY });
@@ -224,7 +226,8 @@ async function changePush(on) {
 
 function offerChoices(why) {
   setText('choices-title', why);
-  $('home-screen').hidden = !iPhone;
+  const onHomeScreen = matchMedia('(display-mode: standalone)').matches;
+  $('home-screen').hidden = !iPhone || onHomeScreen;
   $('choices').hidden = false;
 }
 
@@ -292,6 +295,7 @@ $('notify').addEventListener('click', async () => {
     await changePush(alert === 'off');
   } catch (e) {
     console.warn('Alert unavailable', e);
+    note('');
     if (alert === 'off') offerChoices('This browser couldn’t set up the alert. Pick one:');
     else note('Couldn’t turn the alert off. Try again.');
   }
