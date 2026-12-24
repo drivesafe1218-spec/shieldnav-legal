@@ -79,6 +79,11 @@
 .blog-body .toc a:hover { text-decoration: underline; }
 /* Key takeaways: the first, id-less h2 and its list. */
 .blog-body > h2:first-child:not([id]) { margin-top: 0; }
+.blog-related { margin-top: 56px; }
+.blog-related ul { padding-left: 22px; }
+.blog-related li { margin: 8px 0; }
+.blog-related a { color: var(--blue); }
+.blog-related a:hover { color: var(--blue-hover); }
 .blog-cta { margin-top: 56px; }
 
 @media (max-width: 640px) {
