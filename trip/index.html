@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="strict-origin" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- The part of the link after # opens someone's live location. Nothing on this page may send it
+       anywhere but our own trip server, so no HeyCatch and no Cloudflare Analytics here, and the
+       policy below blocks every other host. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://us-central1-drive-safe-vz7fh4.cloudfunctions.net https://sn-events.young-resonance-17ed.workers.dev; base-uri 'none'; form-action 'none'" />
+  <title>Live trip — ShieldNav</title>
+  <meta name="description" content="Follow this drive live: where they are and when they arrive." />
+  <!-- What a text message shows. The same for every trip, so it never gives away a destination. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShieldNav" />
+  <meta property="og:title" content="Follow my drive live" />
+  <meta property="og:description" content="See where I am and when I'll arrive. No app needed." />
+  <meta property="og:image" content="https://shieldnav.com/assets/images/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ShieldNav" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/js/vendor/maplibre-gl-6.23.1/maplibre-gl.css" />
+  <link rel="stylesheet" href="/assets/css/trip.css" />
+</head>
+<body data-state="loading">
+  <header class="top">
+    <a class="brand" href="/" target="_blank" rel="noopener">
+      <img src="/assets/images/shieldnav_logo_icon-84.webp" width="28" height="28" alt="" />
+      <span>ShieldNav</span>
+    </a>
+    <a class="open-app" id="open-app" href="#" hidden>Open in ShieldNav</a>
+  </header>
+
+  <main class="stage">
+    <div class="map-wrap">
+      <div id="map" role="img" aria-label="Map of the drive"></div>
+      <button class="recenter" id="recenter" type="button" hidden>Recenter</button>
+    </div>
+
+    <section class="panel" aria-labelledby="headline">
+      <p class="label" id="label">Live trip</p>
+      <h1 id="headline">Finding this trip</h1>
+      <p class="detail" id="detail"></p>
+      <p class="fresh" id="fresh"></p>
+
+      <aside class="pitch">
+        <h2 id="pitch-title">Shared from ShieldNav</h2>
+        <p id="pitch-text">Navigation that shows reported crime along your route.</p>
+        <a class="get" id="get" href="/get/?utm_source=trip-share" target="_blank" rel="noopener">Get the app</a>
+      </aside>
+      <p class="legal"><a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+    </section>
+  </main>
+
+  <p class="sr-only" id="announce" role="status"></p>
+  <noscript><p class="noscript">This page needs JavaScript to show the live trip.</p></noscript>
+  <script type="module" src="/assets/js/trip.js"></script>
+  <script src="/assets/js/events.js" defer></script>
+</body>
+</html>
