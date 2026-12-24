@@ -270,6 +270,12 @@
         location. There is one record per account, and each new drive overwrites the last.
       </li>
       <li>
+        <strong>Live trip sharing (only when you turn it on):</strong> If you share a live link
+        to a drive, our servers hold your latest position and direction, arrival time,
+        destination, and the route still ahead, so that people with the link can follow the
+        drive. See Section 4.7.
+      </li>
+      <li>
         <strong>IP address:</strong> Like any internet service, our servers see your device's IP
         address with each request. We use it only in hashed (scrambled) form to apply rate limits
         and the limits on the free demo. The hash changes with every time window and expires within
@@ -366,7 +372,9 @@
       Your real-time GPS coordinates are <strong>not stored persistently on our servers</strong>.
       They are used to answer each request and then discarded. We do not build a history of your
       movements or trips. The only location data stored in your account is the saved-place data
-      described in Section 4.3, which you control.
+      described in Section 4.3, which you control. The one exception is a live trip link that
+      you choose to share: while it is on, our servers hold the latest position only, as
+      described in Section 4.7.
     </p>
     <p>
       When we send you a scheduled-drive reminder, we keep a short record that it was sent
@@ -444,6 +452,41 @@
       You may revoke location permission at any time via your device's Settings. Note that
       revoking location access will disable navigation and crime-overlay features of the App.
     </p>
+
+    <h3>4.7 Live Trip Sharing</h3>
+    <p>
+      During a drive you can create a private link that lets other people follow it. Sharing is
+      off until you start it, and each link covers one drive.
+    </p>
+    <ul>
+      <li>
+        <strong>What people with the link see:</strong> your position on a map and the direction
+        you are heading, your destination and its name, the route still ahead, and your arrival
+        time. In the ShieldNav app they also see reported incidents near that route. They do not
+        see your name, your account, your speed, or where you have already been.
+      </li>
+      <li>
+        <strong>Who can see it:</strong> anyone who has the link, including anyone it is
+        forwarded to. They do not need the App or an account. Share it only with people you
+        trust.
+      </li>
+      <li>
+        <strong>What we store:</strong> the App sends an update about every 15 seconds, and each
+        one replaces the last, so we never build a record of where you have been.
+      </li>
+      <li>
+        <strong>When it ends:</strong> when you arrive, end the drive, or tap Stop sharing. It
+        also ends by itself after 12 hours, or when we have not heard from your phone for 30
+        minutes. When a trip ends we erase the position, destination, and route. For up to about
+        a day we keep only a record that the trip existed, whether it finished, and when, so the link can
+        say the trip is over.
+      </li>
+      <li>
+        <strong>If you follow someone's trip:</strong> in the App you can ask to be told when
+        they arrive. We keep your device's notification token with that trip until it ends. On
+        our website, the trip page loads its map from OpenFreeMap (Section 6.8).
+      </li>
+    </ul>
   </section>
 
   <section id="how-we-use">
@@ -599,6 +642,12 @@
       HeyCatch provides website analytics, and the waitlist form uses Cloudflare Turnstile to
       block spam. See Section 10.5.
     </p>
+    <p>
+      The live trip page (Section 4.7) loads its map images from OpenFreeMap, which receives the
+      viewer's IP address and the area of the map being shown, but not the trip link. We do not
+      run HeyCatch or Cloudflare Web Analytics on that page, because its address contains the
+      private link.
+    </p>
   </section>
 
   <section id="sharing">
@@ -639,6 +688,10 @@
     <p>
       We may share your information with third parties when you have given us explicit consent
       to do so.
+    </p>
+    <p>
+      When you share a live trip link, you direct us to show that drive to anyone who has the
+      link, until the trip ends. See Section 4.7.
     </p>
 
     <h3>7.5 Aggregated and De-Identified Data</h3>
@@ -686,7 +739,14 @@
         </tr>
         <tr>
           <td>Real-time GPS location (active navigation session)</td>
-          <td>Not stored server-side; discarded at session end</td>
+          <td>Not stored server-side; discarded at session end (except a live trip you share, below)</td>
+        </tr>
+        <tr>
+          <td>Live trip you share (latest position, arrival time, destination, route ahead)</td>
+          <td>Each update replaces the last. Erased when the trip ends: on arrival, when you stop
+              sharing, after 30 minutes without an update, or after 12 hours at most. A record that
+              the trip existed and when it ended, with no location, is deleted about a day later. All of it is
+              deleted sooner if you delete your account</td>
         </tr>
         <tr>
           <td>Saved places, recent destinations, and scheduled drives (addresses and coordinates)</td>
