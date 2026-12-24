@@ -11,7 +11,7 @@ const MAPLIBRE = '/assets/js/vendor/maplibre-gl-6.23.1/maplibre-gl.mjs';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const IMAGES = '/assets/images/trip/';
 // Public half of the key arrival alerts are signed with (firebase/functions/index.js in the app).
-const ALERT_KEY = 'PUBLIC_KEY_HERE';
+const ALERT_KEY = 'BKyL44VGts9Tgw4p6bqYhl-Iz2pAxt-tW_-YjTegHTbC8MSYOQHnuASGQV-dk3b-Crf7DcUYY1vRWW76aZbSAY0';
 const ROUTE_CREDIT = 'Route © HERE';
 
 const $ = (id) => document.getElementById(id);
