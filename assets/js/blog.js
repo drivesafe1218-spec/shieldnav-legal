@@ -1,15 +1,13 @@
-// ShieldNav blog: renders /blog/ and /blog/<slug> from HeyCatch articles.
-// Follows https://heycatch.ai/blog-agents.md.
+// ShieldNav blog fallback: renders /blog/<slug> in the browser when the article
+// has no saved page yet. Loaded by 404.html (and by any page from before the
+// articles were saved, until the next sync rewrites it).
 //
-// shieldnav.com is static (GitHub Pages), so articles are read in the browser,
-// live, through the sn-blog Cloudflare Worker (workers/blog-api/), which holds
-// the HeyCatch key and caches answers for 5 minutes. No key is in this file.
-//
-// /blog/<slug> pages: .github/workflows/blog-sync.yml writes a small
-// blog/<slug>.html shell per article (title, meta tags, canonical, JSON-LD, so
-// the page answers 200 with the right <head>), and this script fills in the
-// article. An article newer than the last sync lands on 404.html, which loads
-// this script too and renders the article in place.
+// Normally this does nothing for readers: .github/workflows/blog-sync.yml saves
+// every article as a full page (blog/<slug>.html) and lists them on /blog/. For
+// the few minutes before a new article is saved, GitHub Pages answers with
+// 404.html, and this script reads the article live through the sn-blog
+// Cloudflare Worker (workers/blog-api/), which holds the HeyCatch key and caches
+// answers for 5 minutes. No key is in this file.
 (function () {
   var API = 'https://sn-blog.young-resonance-17ed.workers.dev';
   var SITE = 'https://shieldnav.com';
@@ -22,10 +20,6 @@
   window.SNBlog.api = API;
 
   var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-  if (/^\/blog\/?$/.test(path)) {
-    renderIndex();
-    return;
-  }
   var m = path.match(/^\/blog\/([^/]+)\/?$/);
   if (m) {
     var slug;
@@ -39,53 +33,6 @@
       if (res.status === 404) return { notFound: true };
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
-    });
-  }
-
-  // Every article, following `total` 50 at a time.
-  function fetchAll() {
-    var all = [];
-    function page(offset) {
-      return getJSON(API + '/articles?limit=50&offset=' + offset).then(function (data) {
-        var batch = (data && data.articles) || [];
-        all = all.concat(batch);
-        var total = (data && typeof data.total === 'number') ? data.total : all.length;
-        if (batch.length && all.length < total && offset < 100000) return page(offset + 50);
-        return all;
-      });
-    }
-    return page(0);
-  }
-
-  // ── /blog/ ─────────────────────────────────────────────────────────────
-  function renderIndex() {
-    var list = document.getElementById('blog-list');
-    if (!list) return;
-    fetchAll().then(function (articles) {
-      list.removeAttribute('aria-busy');
-      if (!articles.length) {
-        list.innerHTML = '<p class="blog-empty">No articles yet. Check back soon.</p>';
-        return;
-      }
-      var ul = document.createElement('ul');
-      ul.className = 'blog-list';
-      articles.forEach(function (a) {
-        if (!a || !a.slug) return;
-        var li = document.createElement('li');
-        var link = document.createElement('a');
-        link.href = '/blog/' + encodeURIComponent(a.slug);
-        link.textContent = a.title || a.slug;
-        var h2 = document.createElement('h2');
-        h2.appendChild(link);
-        li.appendChild(h2);
-        li.appendChild(metaLine(a, false));
-        ul.appendChild(li);
-      });
-      list.innerHTML = '';
-      list.appendChild(ul);
-    }).catch(function () {
-      list.removeAttribute('aria-busy');
-      list.innerHTML = '<p class="blog-empty">Articles couldn’t be loaded right now. Please try again in a few minutes.</p>';
     });
   }
 
@@ -222,7 +169,7 @@
     s.className = 'blog-cta';
     s.innerHTML =
       '<h2>Get ShieldNav</h2>' +
-      '<p>See recently reported crime along your route and around your drop-off before you leave. Crime-aware navigation for Chicagoland drivers.</p>' +
+      '<p>See recently reported crime along your route and around your drop-off before you leave. Crime-aware navigation for drivers in 21 major U.S. cities.</p>' +
       '<div class="hero-actions" style="justify-content:flex-start">' +
       '<a class="store-badge plausible-event-name=App+Store+Click" data-placement="body" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=web-blog&amp;mt=8"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" /></a>' +
       '<a class="store-badge play-badge plausible-event-name=Google+Play+Click" data-placement="body" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dweb-blog%26utm_medium%3Dorganic"><img src="/assets/images/google-play-badge.png" alt="Get it on Google Play" width="168" height="50" /></a>' +
@@ -266,8 +213,7 @@
   }
 
   // ── <head> ─────────────────────────────────────────────────────────────
-  // The sync workflow already wrote these into blog/<slug>.html; this keeps
-  // them right when an article changed since, and on the 404 fallback.
+  // The 404 page's own tags describe an error; replace them with the article's.
   function setHead(a, slug) {
     var canonical = SITE + '/blog/' + encodeURIComponent(slug);
     var desc = a.meta_description || '';

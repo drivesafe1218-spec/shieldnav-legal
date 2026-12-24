@@ -85,32 +85,16 @@
   });
 })();
 
-// "Blog" link in the main nav, shown only once HeyCatch has published at least
-// one article (https://heycatch.ai/blog-agents.md). Asks the sn-blog Worker
-// (cached there for 5 min) and remembers the answer for the visit. /blog/ is
-// reachable either way.
+// "Blog" link in the main nav, for pages whose HTML doesn't carry it yet. The
+// articles are saved on this site (.github/scripts/blog_sync.py), so the link
+// doesn't depend on HeyCatch.
 (function () {
   var links = document.querySelector('.site-nav.full .nav-links');
   if (!links || links.querySelector('a[href="/blog/"]')) return;
-  function add() {
-    var a = document.createElement('a');
-    a.href = '/blog/';
-    a.textContent = 'Blog';
-    var after = links.querySelector('a[href="/about/"]');
-    if (after) after.parentNode.insertBefore(a, after.nextSibling);
-    else links.insertBefore(a, links.firstChild);
-  }
-  var seen = null;
-  try { seen = sessionStorage.getItem('sn_blog_has'); } catch (e) {}
-  if (seen === '1') return add();
-  if (seen === '0') return;
-  if (!window.fetch) return;
-  fetch('https://sn-blog.young-resonance-17ed.workers.dev/articles?limit=1', { credentials: 'omit' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      var has = !!(d && d.total > 0);
-      try { sessionStorage.setItem('sn_blog_has', has ? '1' : '0'); } catch (e) {}
-      if (has) add();
-    })
-    .catch(function () {});
+  var a = document.createElement('a');
+  a.href = '/blog/';
+  a.textContent = 'Blog';
+  var after = links.querySelector('a[href="/about/"]');
+  if (after) after.parentNode.insertBefore(a, after.nextSibling);
+  else links.insertBefore(a, links.firstChild);
 })();
