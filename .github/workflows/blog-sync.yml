@@ -1,5 +1,5 @@
-# Keeps blog/<slug>.html shells and the sitemap's blog block in step with the
-# articles HeyCatch has published. See .github/scripts/blog_sync.py.
+# Saves the articles HeyCatch has published as full pages (blog/<slug>.html), and
+# keeps the /blog/ list and the sitemap's blog block in step. See .github/scripts/blog_sync.py.
 name: Blog sync
 
 on:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Sync shells and sitemap
+      - name: Sync articles, list and sitemap
         run: python3 .github/scripts/blog_sync.py
       - name: Commit changes
         run: |
