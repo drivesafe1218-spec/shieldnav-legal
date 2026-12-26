@@ -37,6 +37,15 @@
       url: SITE + '/',
     },
   };
+  // Same as PUBLISHER and IMAGE in blog_sync.py.
+  var PUBLISHER = {
+    '@type': 'Organization',
+    '@id': SITE + '/#organization',
+    name: 'ShieldNav',
+    url: SITE + '/',
+    logo: SITE + '/assets/images/apple-touch-icon.png',
+  };
+  var IMAGE = SITE + '/assets/images/og-banner.png';
 
   window.SNBlog = window.SNBlog || {};
   window.SNBlog.api = API;
@@ -194,7 +203,7 @@
       '<p>See recently reported crime along your route and around your drop-off before you leave. Crime-aware navigation for drivers in 21 major U.S. cities.</p>' +
       '<div class="hero-actions" style="justify-content:flex-start">' +
       '<a class="store-badge plausible-event-name=App+Store+Click" data-placement="body" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=web-blog&amp;mt=8"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" /></a>' +
-      '<a class="store-badge play-badge plausible-event-name=Google+Play+Click" data-placement="body" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dweb-blog%26utm_medium%3Dorganic"><img src="/assets/images/google-play-badge.png" alt="Get it on Google Play" width="168" height="50" /></a>' +
+      '<a class="store-badge play-badge plausible-event-name=Google+Play+Click" data-placement="body" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dweb-blog%26utm_medium%3Dorganic"><img src="/assets/images/google-play-badge.webp" alt="Get it on Google Play" width="168" height="50" /></a>' +
       '</div>' +
       '<p>Free 7-day trial on iPhone and Android.</p>';
     return s;
@@ -277,6 +286,8 @@
       ld.mainEntityOfPage = { '@type': 'WebPage', '@id': canonical };
     }
     ld.author = AUTHOR;
+    ld.publisher = PUBLISHER;
+    if (!ld.image) ld.image = IMAGE;
     return ld;
   }
 
