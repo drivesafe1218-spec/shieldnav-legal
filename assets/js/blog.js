@@ -15,6 +15,28 @@
   var RTL = ['ar', 'he', 'fa', 'ur'];
   var PURIFY_SRC = '/assets/js/vendor/purify-3.5.1.min.js';
   var AUTHOR_URL = '/author/the-shieldnav-team/';
+  // Same Person node as AUTHOR in .github/scripts/blog_sync.py.
+  var AUTHOR = {
+    '@type': 'Person',
+    '@id': SITE + AUTHOR_URL + '#person',
+    name: 'The ShieldNav Team',
+    url: SITE + AUTHOR_URL,
+    jobTitle: 'Founder, ShieldNav',
+    description: "ShieldNav's solo founder, a lifelong Chicagoland local.",
+    sameAs: [
+      'https://x.com/shieldnavLLC',
+      'https://www.instagram.com/shieldnavapp/',
+      'https://www.tiktok.com/@shieldnav.app',
+      'https://www.youtube.com/@ShieldNav',
+      'https://www.facebook.com/profile.php?id=61595056809132',
+    ],
+    worksFor: {
+      '@type': 'Organization',
+      '@id': SITE + '/#organization',
+      name: 'ShieldNav',
+      url: SITE + '/',
+    },
+  };
 
   window.SNBlog = window.SNBlog || {};
   window.SNBlog.api = API;
@@ -254,6 +276,7 @@
       ld.url = canonical;
       ld.mainEntityOfPage = { '@type': 'WebPage', '@id': canonical };
     }
+    ld.author = AUTHOR;
     return ld;
   }
 
