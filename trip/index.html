@@ -9,7 +9,7 @@
   <!-- The part of the link after # opens someone's live location. Nothing on this page may send it
        anywhere but our own trip server, so no HeyCatch and no Cloudflare Analytics here, and the
        policy below blocks every other host. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://us-central1-drive-safe-vz7fh4.cloudfunctions.net https://sn-events.young-resonance-17ed.workers.dev; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://us-central1-drive-safe-vz7fh4.cloudfunctions.net https://sn-events.young-resonance-17ed.workers.dev; base-uri 'none'; form-action 'none'" />
   <title>Live trip — ShieldNav</title>
   <meta name="description" content="Follow this drive live: where they are and when they arrive." />
   <!-- What a text message shows. The same for every trip, so it never gives away a destination. -->
@@ -24,6 +24,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <!-- Lets an iPhone keep this page on its Home Screen, the only place it allows web alerts. -->
+  <link rel="manifest" href="/trip/manifest.webmanifest" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="/assets/js/vendor/maplibre-gl-6.23.1/maplibre-gl.css" />
   <link rel="stylesheet" href="/assets/css/trip.css" />
@@ -48,6 +50,37 @@
       <h1 id="headline">Finding this trip</h1>
       <p class="detail" id="detail"></p>
       <p class="fresh" id="fresh"></p>
+
+      <button class="notify" id="notify" type="button" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3.5h16L18 13V9a6 6 0 0 0-6-6zM9.8 19a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span id="notify-label">Notify me when they arrive</span>
+      </button>
+      <p class="notify-note" id="notify-note" role="status" hidden></p>
+      <div class="choices" id="choices" hidden>
+        <h2 id="choices-title"></h2>
+        <button class="choice" id="stay-open" type="button">
+          <strong>Keep this page open</strong>
+          <span>Your screen stays on, and a sound plays when they arrive.</span>
+        </button>
+        <a class="choice" href="/get/?utm_source=trip-alert" target="_blank" rel="noopener">
+          <strong>Use the ShieldNav app</strong>
+          <span>Get it, then tap the trip link again. It alerts you even when your phone is locked.</span>
+        </a>
+        <p class="choice" id="home-screen" hidden>
+          <strong>Or add this page to your Home Screen</strong>
+          <span>Tap Share, then Add to Home Screen. Open it from there and ask for the alert again.</span>
+        </p>
+      </div>
+
+      <div class="incidents" id="incidents" hidden>
+        <p id="incident-count"></p>
+        <ul class="key" aria-label="What the pins mean">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 14H2z" fill="#ff0000"/></svg>Severe</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l9 9-9 9-9-9z" fill="#ff8c00"/></svg>Moderate</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#ffff00"/></svg>Minor</li>
+        </ul>
+        <p class="source"><a id="source" href="/crime-disclaimer/" target="_blank" rel="noopener">Data sources</a></p>
+      </div>
 
       <aside class="pitch">
         <h2 id="pitch-title">Shared from ShieldNav</h2>

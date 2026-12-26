@@ -94,6 +94,36 @@ body[data-stale] .fresh { color: var(--ink); font-weight: 600; }
 .legal { margin-top: 10px; font-size: 0.8rem; }
 .legal a { color: var(--ink-2); }
 
+.notify {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; min-height: 48px; margin-top: 14px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: 10px;
+  background: var(--blue); color: var(--on-blue);
+  font: 600 1rem 'Inter', sans-serif; cursor: pointer;
+}
+.notify[aria-pressed='true'] { border-color: var(--line); background: none; color: var(--ink); }
+.notify:disabled { opacity: 0.6; cursor: default; }
+.notify-note { margin-top: 8px; color: var(--ink-2); font-size: 0.88rem; line-height: 1.4; }
+.choices { margin-top: 12px; }
+.choices h2 { font-size: 0.94rem; font-weight: 600; line-height: 1.4; }
+.choice {
+  display: block; width: 100%; margin-top: 8px; padding: 11px 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: none;
+  color: var(--ink); font: 400 0.88rem/1.4 'Inter', sans-serif; text-align: left; text-decoration: none;
+}
+button.choice { cursor: pointer; }
+p.choice { border-style: dashed; }
+.choice strong { display: block; font-size: 0.94rem; font-weight: 600; }
+.choice span { color: var(--ink-2); }
+
+.incidents { margin-top: 14px; font-size: 0.88rem; line-height: 1.45; }
+.key { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; color: var(--ink-2); list-style: none; }
+.key li { display: flex; align-items: center; gap: 5px; }
+.key svg { width: 13px; height: 13px; overflow: visible; }
+.key svg * { stroke: #7d868e; stroke-width: 1; }
+.source { margin-top: 3px; font-size: 0.8rem; }
+.source a { color: var(--ink-2); }
+
 /* The trip is over: no map, and now there is room to say what ShieldNav is. */
 body[data-nomap] .map-wrap,
 body[data-state='arrived'] .map-wrap,
@@ -115,12 +145,17 @@ body[data-state='ended'] .get {
   border: 0; background: var(--blue); color: var(--on-blue); font-size: 1rem;
 }
 body[data-state='loading'] .pitch { visibility: hidden; }
+body:not([data-state='live']) :is(.notify, .notify-note, .choices, .incidents) { display: none; }
 
 /* Driver and destination. */
-.car { width: 30px; height: 30px; color: var(--blue); transition: color 0.3s; }
-.car svg, .pin svg { display: block; width: 100%; height: 100%; }
-body[data-stale] .car { color: #868e95; }
-.pin { width: 28px; height: 36px; color: var(--ink); }
+.car { display: grid; place-items: center; width: 44px; height: 44px; }
+.car img { display: block; width: 44px; height: 44px; filter: none; }
+/* The shadow falls down the screen whichever way the arrow points, so it is on the part that
+   does not turn. */
+.car { filter: drop-shadow(0 1.8px 1.6px rgba(0, 0, 0, 0.34)); }
+.car .dot { width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: #1890e4; }
+.car .dot.old { background: #868e95; }
+.pin img { display: block; width: 39px; height: 39px; }
 .maplibregl-ctrl-attrib { font-size: 11px; }
 @media (prefers-color-scheme: dark) {
   .maplibregl-ctrl.maplibregl-ctrl-attrib { background: rgba(19, 22, 25, 0.85); color: #a5adb4; }

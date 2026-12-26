@@ -8,10 +8,10 @@ const API = 'https://us-central1-drive-safe-vz7fh4.cloudfunctions.net/tripView';
 const POLL_MS = 15000;
 const STALE_MS = 60000;
 const MAPLIBRE = '/assets/js/vendor/maplibre-gl-6.23.1/maplibre-gl.mjs';
-const STYLES = {
-  light: 'https://tiles.openfreemap.org/styles/positron',
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-};
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const IMAGES = '/assets/images/trip/';
+// Public half of the key arrival alerts are signed with (firebase/functions/index.js in the app).
+const ALERT_KEY = 'BKyL44VGts9Tgw4p6bqYhl-Iz2pAxt-tW_-YjTegHTbC8MSYOQHnuASGQV-dk3b-Crf7DcUYY1vRWW76aZbSAY0';
 const ROUTE_CREDIT = 'Route © HERE';
 
 const $ = (id) => document.getElementById(id);
@@ -100,22 +100,40 @@ function render() {
   const stale = age > STALE_MS;
   document.body.toggleAttribute('data-stale', stale);
   setText('fresh', stale ? 'Last updated ' + duration(age) + ' ago' : 'Live');
+  renderIncidents();
+  renderAlert();
+}
+
+function renderIncidents() {
+  const { pins = [], sources = [], days } = trip.incidents || {};
+  // Finding none is not shown: it can also mean nobody publishes data for this road.
+  $('incidents').hidden = !pins.length;
+  if (!pins.length) return;
+  const count = pins.reduce((sum, pin) => sum + pin[2], 0);
+  const period = !days ? '' : ' in the last ' + (days < 60 ? days + ' days' : Math.round(days / 30.4) + ' months');
+  setText('incident-count', (count === 1 ? '1 reported incident' : count.toLocaleString() + ' reported incidents') +
+    ' along the route ahead' + period);
+  setText('source', sources.length ? (sources.length === 1 ? 'Source: ' : 'Sources: ') + sources.join(', ') : 'Data sources');
 }
 
 // ---- News --------------------------------------------------------------------------------------
+
+function post(body) {
+  return fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, ...body }),
+    credentials: 'omit',
+    signal: AbortSignal.timeout(10000),
+  });
+}
 
 async function poll() {
   clearTimeout(pollTimer);
   const mine = ++run;
   let next = null;
   try {
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token }),
-      credentials: 'omit',
-      signal: AbortSignal.timeout(10000),
-    });
+    const res = await post({});
     if (!res.ok) throw new Error('HTTP ' + res.status);
     next = await res.json();
   } catch (e) {
@@ -124,6 +142,7 @@ async function poll() {
   if (mine !== run) return;
   failing = !next;
   if (next) {
+    if (trip && trip.status === 'live' && next.status !== 'live') tripOver(next.status);
     trip = next;
     fetchedAt = performance.now();
   }
@@ -134,6 +153,7 @@ async function poll() {
 }
 
 function begin() {
+  stopAlert();
   run++;
   clearTimeout(pollTimer);
   trip = null;
@@ -144,8 +164,145 @@ function begin() {
     pitch('Share your own drive', 'ShieldNav shows reported crime along your route, and lets people you trust follow you home. Try it free for 7 days.');
     return;
   }
+  if (recallAlert()) alert = 'push';
   poll();
 }
+
+// ---- Arrival alert -----------------------------------------------------------------------------
+
+// Two ways. Browsers that take push messages are told even when the page is closed. The rest, which
+// includes every iPhone browser unless the page is on the Home Screen, can stay open and make a
+// sound.
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let alert = 'off'; // off, push, open
+let sound = null;
+let wakeLock = null;
+
+// Which trip this browser asked about, so a reload still says so. Not the whole secret.
+const ALERT_MEMORY = 'trip-alert';
+function rememberAlert(on) {
+  try {
+    if (on) localStorage.setItem(ALERT_MEMORY, token.slice(0, 8));
+    else localStorage.removeItem(ALERT_MEMORY);
+  } catch (e) { /* Private browsing. */ }
+}
+function recallAlert() {
+  try {
+    return canPush && Notification.permission === 'granted' && localStorage.getItem(ALERT_MEMORY) === token.slice(0, 8);
+  } catch (e) { return false; }
+}
+
+function note(text) {
+  setText('notify-note', text);
+  $('notify-note').hidden = !text;
+}
+
+function renderAlert() {
+  const button = $('notify');
+  button.hidden = false;
+  button.setAttribute('aria-pressed', String(alert !== 'off'));
+  setText('notify-label', alert === 'off' ? 'Notify me when they arrive'
+    : alert === 'push' ? 'We’ll notify you when they arrive' : 'Keeping this page open');
+}
+
+async function changePush(on) {
+  if (on && await Notification.requestPermission() !== 'granted') {
+    note('Notifications are blocked for this site. Allow them in your browser’s settings, then try again.');
+    return;
+  }
+  // A browser's first ever alert can take half a minute to set up.
+  if (on) note('Setting up the alert. Keep this page open until it’s done.');
+  await navigator.serviceWorker.register('/trip/sw.js', { scope: '/trip/' });
+  const worker = await navigator.serviceWorker.ready;
+  const subscription = await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ALERT_KEY });
+  const res = await post({ subscription, on });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  alert = on ? 'push' : 'off';
+  rememberAlert(on);
+  note(on ? 'You can close this page. If they stop sharing before they arrive, there is no alert.' : '');
+}
+
+function offerChoices(why) {
+  setText('choices-title', why);
+  const onHomeScreen = matchMedia('(display-mode: standalone)').matches;
+  $('home-screen').hidden = !iPhone || onHomeScreen;
+  $('choices').hidden = false;
+}
+
+async function holdScreen() {
+  try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { wakeLock = null; }
+}
+
+function stayOpen() {
+  // Browsers only allow sound that started with a tap, so it is set up now, silently.
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (Audio && !sound) sound = new Audio();
+  if (sound) sound.resume();
+  alert = 'open';
+  $('choices').hidden = true;
+  note('Leave this page on screen with your sound on. If they stop sharing before they arrive, there is no alert.');
+  holdScreen();
+  renderAlert();
+}
+
+function stopAlert() {
+  if (wakeLock) wakeLock.release();
+  wakeLock = null;
+  alert = 'off';
+  note('');
+  $('choices').hidden = true;
+}
+
+function chime() {
+  if (!sound) return;
+  sound.resume();
+  [0, 0.22, 0.44, 1.2, 1.42, 1.64].forEach((at, i) => {
+    const start = sound.currentTime + 0.05 + at;
+    const tone = sound.createOscillator();
+    const volume = sound.createGain();
+    tone.frequency.value = [659, 831, 988][i % 3];
+    volume.gain.setValueAtTime(0.0001, start);
+    volume.gain.exponentialRampToValueAtTime(0.5, start + 0.02);
+    volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.6);
+    tone.connect(volume).connect(sound.destination);
+    tone.start(start);
+    tone.stop(start + 0.65);
+  });
+}
+
+function tripOver(status) {
+  if (alert === 'open' && status === 'arrived') {
+    chime();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+  }
+  rememberAlert(false);
+  stopAlert();
+}
+
+$('notify').addEventListener('click', async () => {
+  note('');
+  if (alert === 'open') { stopAlert(); renderAlert(); return; }
+  if (!canPush) {
+    if (!$('choices').hidden) { $('choices').hidden = true; return; }
+    offerChoices(iPhone ? 'iPhone browsers can’t send alerts from a page like this. Pick one:' : 'This browser can’t send alerts. Pick one:');
+    return;
+  }
+  const button = $('notify');
+  button.disabled = true;
+  try {
+    await changePush(alert === 'off');
+  } catch (e) {
+    console.warn('Alert unavailable', e);
+    note('');
+    if (alert === 'off') offerChoices('This browser couldn’t set up the alert. Pick one:');
+    else note('Couldn’t turn the alert off. Try again.');
+  }
+  button.disabled = false;
+  renderAlert();
+});
+$('stay-open').addEventListener('click', stayOpen);
 
 // ---- Map ---------------------------------------------------------------------------------------
 
@@ -170,39 +327,100 @@ function decode(text) {
   return out;
 }
 
-function element(className, svg) {
+function element(className, child) {
   const el = document.createElement('div');
   el.className = className;
-  el.innerHTML = svg;
+  el.append(child);
   return el;
 }
 
-const CAR = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="currentColor" stroke="#fff" stroke-width="3"/><path d="M15 7l5.5 13.5L15 17.4 9.5 20.5z" fill="#fff"/></svg>';
-const DOT = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="currentColor" stroke="#fff" stroke-width="4"/></svg>';
-const PIN = '<svg viewBox="0 0 28 36"><path d="M14 35C9 27 2 21.5 2 13.5a12 12 0 0 1 24 0C26 21.5 19 27 14 35z" fill="currentColor"/><circle cx="14" cy="13.5" r="4.5" fill="#fff"/></svg>';
+function picture(name) {
+  const img = new Image();
+  img.src = IMAGES + name + '.png';
+  img.alt = '';
+  return img;
+}
+
+// The app's map colors, put on a free map: same land, water, parks and roads, day and night.
+const COLORS = {
+  light: {
+    land: '#dfedf9', built: '#d6e6f5', water: '#97dafe', park: '#b7eae2', path: '#d0dfee',
+    minor: '#c5d8ec', major: '#bcd1f1', majorEdge: '#a7c1e2', motorway: '#a3b4d2', motorwayEdge: '#7f92b5',
+    rail: '#cbd8e6', border: '#8fa3bd', ink: '#33475b', halo: '#f4f9fe',
+  },
+  dark: {
+    land: '#1e2c37', built: '#253642', water: '#1e496d', park: '#2f3a35', path: '#2a3a46',
+    minor: '#364552', major: '#4a5a69', majorEdge: '#2a3944', motorway: '#6b7f90', motorwayEdge: '#1b2832',
+    rail: '#2c3b47', border: '#5d6f7f', ink: '#c3ced8', halo: '#17232d',
+  },
+};
+
+function paint(layer, c) {
+  const id = layer.id;
+  const color = {
+    background: () => ({ 'background-color': c.land }),
+    fill: () => {
+      if (id === 'building') return { 'fill-color': c.built, 'fill-outline-color': c.minor };
+      if (/water/.test(id)) return { 'fill-color': c.water };
+      if (/park|wood/.test(id)) return { 'fill-color': c.park };
+      return { 'fill-color': /residential|aeroway/.test(id) ? c.built : c.land };
+    },
+    line: () => ({ 'line-color':
+      /waterway/.test(id) ? c.water
+        : /motorway/.test(id) ? (/casing/.test(id) ? c.motorwayEdge : c.motorway)
+          : /major/.test(id) ? (/casing/.test(id) ? c.majorEdge : c.major)
+            : /minor/.test(id) ? c.minor
+              : /dashline/.test(id) ? c.land
+                : /rail/.test(id) ? c.rail
+                  : /boundary/.test(id) ? c.border
+                    : /pier/.test(id) ? c.land : c.path }),
+    // The signs on numbered roads keep their own colors.
+    symbol: () => /shield/.test(id) ? {} : { 'text-color': c.ink, 'text-halo-color': c.halo },
+  }[layer.type];
+  return color ? { ...layer, paint: { ...layer.paint, ...color() } } : layer;
+}
+
+let baseStyle = null;
+async function mapStyle() {
+  if (!baseStyle) {
+    const res = await fetch(STYLE, { credentials: 'omit' });
+    if (!res.ok) throw new Error('Map style HTTP ' + res.status);
+    baseStyle = await res.json();
+  }
+  const colors = dark.matches ? COLORS.dark : COLORS.light;
+  return { ...baseStyle, layers: baseStyle.layers.map((layer) => paint(layer, colors)) };
+}
 
 let mapLoading = null;
-let car = null, carHasHeading = null, pin = null;
+let car = null, carLook = null, pin = null;
 let following = true;
 let slide = 0;
 
 async function drawMap() {
   if (!map) {
-    if (!mapLoading) mapLoading = createMap().catch((e) => { console.warn('Map unavailable', e); });
+    if (!mapLoading) {
+      mapLoading = createMap().catch((e) => {
+        console.warn('Map unavailable', e);
+        // No map is better than a blank square. The next update tries again.
+        document.body.setAttribute('data-nomap', '');
+        mapLoading = null;
+      });
+    }
     return;
   }
   placeCar();
   placePin();
   drawRoute();
+  drawIncidents();
   if (following) frame();
 }
 
 async function createMap() {
-  const gl = await import(MAPLIBRE);
+  const [gl, style] = await Promise.all([import(MAPLIBRE), mapStyle()]);
   if (!trip || trip.status !== 'live') { mapLoading = null; return; }
   const m = new gl.Map({
     container: 'map',
-    style: dark.matches ? STYLES.dark : STYLES.light,
+    style,
     center: [trip.position.lng, trip.position.lat],
     zoom: 12,
     attributionControl: { compact: false, customAttribution: ROUTE_CREDIT },
@@ -218,6 +436,10 @@ async function createMap() {
     document.body.setAttribute('data-nomap', '');
     endMap();
   });
+  m.setMissingStyleImageResolver((id) => {
+    const pin = id.match(/^pin-(\d+)-(\d)-(\d)$/);
+    if (pin && !m.hasImage(id)) m.addImage(id, incidentImage(...pin.slice(1).map(Number)), { pixelRatio: 3 });
+  });
   // Only a person moving the map stops it following; our own camera moves have no originalEvent.
   m.on('movestart', (e) => {
     if (!e.originalEvent) return;
@@ -229,7 +451,9 @@ async function createMap() {
     m.styleArrived = true;
     document.body.removeAttribute('data-nomap');
     m.resize();
+    placePin();
     drawRoute();
+    drawIncidents();
   });
   m.on('resize', () => { if (following) frame(true); });
   drawMap();
@@ -246,17 +470,24 @@ function endMap() {
 function placeCar() {
   const to = [trip.position.lng, trip.position.lat];
   const heading = trip.position.heading;
-  const hasHeading = heading !== null && heading !== undefined;
-  if (!car || carHasHeading !== hasHeading) {
+  // The driver's own arrow from the app. Once the position is old it no longer points anywhere, so
+  // it turns into a gray dot, as in the app.
+  const old = document.body.hasAttribute('data-stale');
+  const { style, color } = trip.arrow || { style: 'faceted', color: 'blue' };
+  const arrow = !old && heading !== null && heading !== undefined;
+  const look = arrow ? 'arrow-' + style + '-' + color : old ? 'dot old' : 'dot';
+  const from = car ? car.getLngLat().toArray() : to;
+  if (look !== carLook || !car) {
     if (car) car.remove();
-    carHasHeading = hasHeading;
-    car = new map.gl.Marker({ element: element('car', hasHeading ? CAR : DOT), rotationAlignment: 'map' })
-      .setLngLat(to).addTo(map);
+    carLook = look;
+    const shape = arrow ? picture(look) : document.createElement('div');
+    if (!arrow) shape.className = look;
+    car = new map.gl.Marker({ element: element('car', shape) }).setLngLat(from).addTo(map);
+    car.getElement().style.zIndex = 2;
   }
-  if (hasHeading) car.setRotation(heading);
+  if (arrow) car.getElement().firstChild.style.transform = 'rotate(' + heading + 'deg)';
 
   cancelAnimationFrame(slide);
-  const from = car.getLngLat().toArray();
   const t0 = performance.now();
   if (calm.matches || document.hidden) { car.setLngLat(to); return; }
   const step = (t) => {
@@ -272,7 +503,12 @@ function placeCar() {
 function placePin() {
   const at = trip.destination && trip.destination.point;
   if (!at) { if (pin) pin.remove(); pin = null; return; }
-  if (!pin) pin = new map.gl.Marker({ element: element('pin', PIN), anchor: 'bottom' }).setLngLat([at.lng, at.lat]).addTo(map);
+  if (!pin) {
+    // The tip is 92% of the way down the picture; the rest is its shadow.
+    pin = new map.gl.Marker({ element: element('pin', picture(dark.matches ? 'pin-dark' : 'pin-light')), anchor: 'bottom', offset: [0, 39 * 0.08] })
+      .setLngLat([at.lng, at.lat]).addTo(map);
+    pin.getElement().style.zIndex = 1;
+  }
   pin.setLngLat([at.lng, at.lat]);
 }
 
@@ -289,19 +525,115 @@ function drawRoute() {
     // Over every road, under the place names. Some styles draw a few names before the roads.
     const layers = map.getStyle().layers;
     const label = layers[layers.findLastIndex((l) => l.type !== 'symbol') + 1];
-    if (dark.matches) {
-      // This style's own names are too dim to read.
-      layers.filter((l) => l.type === 'symbol').forEach((l) => map.setPaintProperty(l.id, 'text-color', '#a5adb4'));
-    }
     const layout = { 'line-cap': 'round', 'line-join': 'round' };
     const width = (w) => ['interpolate', ['linear'], ['zoom'], 8, w * 0.6, 16, w * 1.6];
     map.addLayer({ id: 'route-edge', type: 'line', source: 'route', layout,
-      paint: { 'line-color': dark.matches ? '#0c0e10' : '#ffffff', 'line-width': width(8) } }, label && label.id);
+      paint: { 'line-color': dark.matches ? 'rgba(255,255,255,0.72)' : 'rgba(16,21,26,0.58)', 'line-width': width(6.6) } }, label && label.id);
     map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout,
-      paint: { 'line-color': dark.matches ? '#4aa8ee' : '#0a6fb8', 'line-width': width(5) } }, label && label.id);
+      paint: { 'line-color': '#1890e4', 'line-width': width(4.8) } }, label && label.id);
   } catch (e) {
     // The style is still loading; style.load calls this again.
   }
+}
+
+// Incident pins, the same shapes and colors as in the app (crime_cluster_image.dart and
+// crime_map_marker_image.dart): shape and color both say how serious, a circle with a number is
+// several reports in one place, colored by most of them, with the worst one on its corner.
+const SEVERITY = { 1: '#ffff00', 2: '#ff8c00', 3: '#ff0000' };
+
+function outline(ctx, severity, x, y, r) {
+  ctx.beginPath();
+  if (severity === 3) {
+    r *= 1.22;
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r * 0.866, y + r / 2);
+    ctx.lineTo(x - r * 0.866, y + r / 2);
+  } else if (severity === 2) {
+    r *= 1.18;
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r, y);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r, y);
+  } else {
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+  }
+  ctx.closePath();
+}
+
+function incidentImage(count, common, worst) {
+  const size = count === 1 ? 64 : 96;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const mid = size / 2;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = count === 1 ? 2 : 2.4;
+  ctx.lineJoin = 'round';
+  const shape = (severity, x, y, r, alpha) => {
+    outline(ctx, severity, x, y, r);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = SEVERITY[severity];
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.stroke();
+  };
+  if (count === 1) {
+    shape(worst, mid, mid, mid * 0.58, 0.88);
+  } else {
+    const r = mid * 0.6;
+    outline(ctx, 1, mid, mid, r);
+    ctx.globalAlpha = 0.88;
+    ctx.fillStyle = SEVERITY[common];
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.stroke();
+    if (worst > 1) shape(worst, mid + r * 0.85, mid - r * 0.85, mid * 0.34 / (worst === 3 ? 1.22 : 1.18), worst === common ? 0.88 : 1);
+    ctx.fillStyle = common === 3 ? '#fff' : '#000';
+    ctx.font = '700 ' + (count > 99 ? 22 : 26) + 'px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(count > 99 ? '99+' : String(count), mid, mid + 1);
+  }
+  return ctx.getImageData(0, 0, size, size);
+}
+
+function drawIncidents() {
+  if (!map || !trip || trip.status !== 'live' || !map.getSource('route')) return;
+  const pins = (trip.incidents && trip.incidents.pins) || [];
+  const data = {
+    type: 'FeatureCollection',
+    features: pins.map(([lat, lng, count, common, worst]) => ({
+      type: 'Feature', properties: { count, common, worst }, geometry: { type: 'Point', coordinates: [lng, lat] },
+    })),
+  };
+  const source = map.getSource('incidents');
+  if (source) { source.setData(data); return; }
+
+  // Zoomed out, neighbors are drawn as one so the route stays visible. At street level the pins are
+  // the app's own.
+  const ofSeverity = (n) => ['+', ['case', ['==', ['get', 'common'], n], ['get', 'count'], 0]];
+  map.addSource('incidents', {
+    type: 'geojson', data, cluster: true, clusterRadius: 44, clusterMaxZoom: 15,
+    clusterProperties: {
+      count: ['+', ['get', 'count']],
+      worst: ['max', ['get', 'worst']],
+      severe: ofSeverity(3), moderate: ofSeverity(2), minor: ofSeverity(1),
+    },
+  });
+  const common = ['case',
+    ['!', ['has', 'cluster']], ['get', 'common'],
+    ['all', ['>=', ['get', 'severe'], ['get', 'moderate']], ['>=', ['get', 'severe'], ['get', 'minor']]], 3,
+    ['>=', ['get', 'moderate'], ['get', 'minor']], 2,
+    1];
+  map.addLayer({
+    id: 'incidents', type: 'symbol', source: 'incidents',
+    layout: {
+      // Drawn on demand by the missing image resolver.
+      'icon-image': ['concat', 'pin-', ['min', ['get', 'count'], 100], '-', common, '-', ['get', 'worst']],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-padding': 0,
+      'symbol-sort-key': ['get', 'worst'],
+    },
+  });
 }
 
 function frame(instant) {
@@ -323,11 +655,14 @@ $('recenter').addEventListener('click', () => {
   if (map && trip && trip.status === 'live') frame();
 });
 
-dark.addEventListener('change', () => { if (map) map.setStyle(dark.matches ? STYLES.dark : STYLES.light); });
+dark.addEventListener('change', async () => {
+  if (pin) pin.remove();
+  pin = null;
+  if (map) map.setStyle(await mapStyle());
+});
 
 // A tap in Messages opens the app by itself. This is for the taps that end up here anyway.
-const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const phone = iPhone || /Android/i.test(navigator.userAgent);
 function setOpenLink() {
   $('open-app').hidden = !phone || !token;
   if (!token) return;
@@ -339,6 +674,7 @@ function setOpenLink() {
 }
 
 document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && alert === 'open') holdScreen(); // Leaving the page let go of it.
   if (document.hidden) clearTimeout(pollTimer);
   else if (token && !(trip && trip.status !== 'live')) poll();
 });
