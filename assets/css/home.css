@@ -244,7 +244,7 @@
 .step-img:not([src]) { display: none; }
 
 /* ── Store badges: official App Store and Google Play badge images ──
-   The Google Play badge is Google's official artwork (assets/images/google-play-badge.png,
+   The Google Play badge is Google's official artwork (assets/images/google-play-badge.webp,
    transparent padding trimmed), sized by the same img rules as the App Store badge. */
 .store-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
 .step-cta .store-badges { justify-content: flex-start; }
