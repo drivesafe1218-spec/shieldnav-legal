@@ -59,6 +59,16 @@ AUTHOR = {
         'url': SITE + '/',
     },
 }
+# The site's Organization node, and the picture for articles that have none of
+# their own (the blog's og:image). Keep in step with PUBLISHER and IMAGE in blog.js.
+PUBLISHER = {
+    '@type': 'Organization',
+    '@id': SITE + '/#organization',
+    'name': 'ShieldNav',
+    'url': SITE + '/',
+    'logo': SITE + '/assets/images/apple-touch-icon.png',
+}
+IMAGE = SITE + '/assets/images/og-banner.png'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
 
@@ -134,6 +144,9 @@ def page(tpl, a, full, others):
             ld['url'] = canonical
             ld['mainEntityOfPage'] = {'@type': 'WebPage', '@id': canonical}
         ld['author'] = AUTHOR  # HeyCatch sends none; match the visible byline
+        ld['publisher'] = PUBLISHER  # HeyCatch's has no logo and names the domain
+        if not ld.get('image'):
+            ld['image'] = IMAGE
         ld_tag = ('  <script type="application/ld+json" id="blog-jsonld">%s</script>'
                   % json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c'))
     img = full.get('hero_image_url') or full.get('featured_image') or ''
