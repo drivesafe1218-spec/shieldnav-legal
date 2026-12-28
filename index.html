@@ -152,7 +152,15 @@
           <div class="store-badges"><a class="store-badge plausible-event-name=App+Store+Click" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=website&amp;mt=8" data-placement="hero"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" /></a> <a class="store-badge play-badge plausible-event-name=Google+Play+Click" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dweb" data-placement="hero"><img src="/assets/images/google-play-badge.webp" alt="Get it on Google Play" width="168" height="50" /></a></div>
         <div class="qr-block"><img src="/assets/images/qr-home.svg" width="132" height="132" alt="QR code to download ShieldNav" /><p>On a computer? Scan to get ShieldNav on your phone.</p></div>
           <p class="home-hero-status">Free 7-day trial on iPhone and Android. No ads. Your data is never sold.</p>
+          <p class="home-hero-status">iPhone with iOS 15.2 or later. Android 8.0 or later.</p>
         </div>
+        <nav class="home-jump" aria-label="On this page">
+          <a href="#tour">See how it works</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#data">Where the data comes from</a>
+          <a href="#questions">Questions</a>
+          <a href="#download">Download</a>
+        </nav>
       </div>
     </div>
   </header>
@@ -167,7 +175,7 @@
     <!-- Pinned phone tour. Without JS (or with reduced motion) this is a plain
          list: each step shows its own poster. assets/js/tour.js builds the pinned
          stage and moves the images into it. -->
-    <section class="tour" data-tour aria-labelledby="tour-title">
+    <section class="tour" id="tour" data-tour aria-labelledby="tour-title">
       <h2 class="sr-only" id="tour-title">A tour of the app</h2>
       <div class="tour-inner">
         <div class="tour-counter" aria-hidden="true"><b>[</b><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><b>]</b></div>
@@ -250,7 +258,7 @@
       </ul>
     </section>
 
-    <section class="reviews" aria-labelledby="reviews-title">
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews-inner">
         <h2 class="reviews-title" id="reviews-title">What drivers say</h2>
         <div class="review-grid">
@@ -273,7 +281,7 @@
       </div>
     </section>
 
-    <div class="band alt data-band">
+    <div class="band alt data-band" id="data">
       <div class="band-inner">
         <h2 class="band-title">Where the crime data comes from</h2>
         <div class="prose">
@@ -288,7 +296,7 @@
       </div>
     </div>
 
-    <div class="band">
+    <div class="band" id="questions">
       <div class="band-inner">
         <h2 class="band-title">Common questions</h2>
         <div class="home-faq">
@@ -323,7 +331,7 @@
 
     <div class="final-cta" id="download">
       <h2>Ready to see the crime along your route?</h2>
-      <p>Try ShieldNav free for 7 days on iPhone or Android.</p>
+      <p>Try ShieldNav free for 7 days on iPhone (iOS 15.2 or later) or Android (8.0 or later).</p>
       <p class="final-cta-price">After the trial: $3.99 a month or $29.99 a year. Cancel anytime in your App Store or Google Play settings. <a href="/pricing/">How billing works</a></p>
       <div class="store-badges"><a class="store-badge plausible-event-name=App+Store+Click" href="https://apps.apple.com/app/apple-store/id6809643112?pt=129410605&amp;ct=website&amp;mt=8" data-placement="footer-cta"><img src="/assets/images/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" /></a> <a class="store-badge play-badge plausible-event-name=Google+Play+Click" href="https://play.google.com/store/apps/details?id=com.shieldnavllc.shieldnav&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dweb" data-placement="footer-cta"><img src="/assets/images/google-play-badge.webp" alt="Get it on Google Play" width="168" height="50" /></a></div>
     </div>
