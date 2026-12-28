@@ -13,15 +13,15 @@
       },
       'ad-002': {
         h1: 'See what crime is reported en route.',
-        sub: 'Full turn-by-turn navigation, plus three routes and the crime reported along each one.'
+        sub: 'Full turn-by-turn navigation, plus your route options and the crime reported along each one.'
       },
       'ad-003': {
         h1: 'See the crime reported on your route.',
         sub: 'Each incident from police reports: what happened, when, and how close it was to your route.'
       },
       'ad-004': {
-        h1: 'Check the drop-off before you arrive.',
-        sub: 'Parking Safety checks the crime reported around your drop-off, so you know before you go.'
+        h1: 'Check your parking spot before you arrive.',
+        sub: 'Parking Safety checks the crime reported around your parking spot, so you know before you go.'
       },
       'ad-005': {
         h1: 'A full nav app that shows more.',
@@ -29,7 +29,7 @@
       },
       'ad-006': {
         h1: 'Don’t be Clyde. Check your parking spot.',
-        sub: 'ShieldNav checks reported crime around your drop-off before you arrive.'
+        sub: 'ShieldNav checks reported crime around your parking spot before you arrive.'
       },
       'ad-007': {
         h1: 'Safest route. No guessing.',
@@ -48,8 +48,8 @@
         sub: 'ShieldNav uses police reports. Tap any incident on your route to see what was reported, when, and how close it was.'
       },
       'ad-011': {
-        h1: 'How to read your three routes.',
-        sub: 'Safest, Fastest or an Alternative, each with the crime incidents recently reported along it, plus Parking Safety for your drop-off.'
+        h1: 'How to read your route options.',
+        sub: 'Labeled like Safest and Fastest, each with the crime incidents recently reported along it, plus Parking Safety for your parking spot.'
       },
       'ad-012': {
         h1: 'Your map app is free. Why pay for another one?',
@@ -65,7 +65,7 @@
       },
       'ad-015': {
         h1: 'Heading out tonight?',
-        sub: 'You’ve planned the route. Parking Safety checks reported incidents around your drop-off before you arrive.'
+        sub: 'You’ve planned the route. Parking Safety checks reported incidents around your parking spot before you arrive.'
       },
       'ad-016': {
         h1: 'Check your parking spot before you arrive.',
