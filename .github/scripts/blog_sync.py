@@ -8,7 +8,8 @@ and the blog block of sitemap.xml. Search engines, AI crawlers and readers witho
 real text, and the pages keep working if HeyCatch is down or we leave it.
 
 The Action runs this every 15 minutes, so edits made in HeyCatch reach the saved
-pages on the next run. Articles unpublished in HeyCatch are removed, except when
+pages on the next run. Fixes to already published articles, which HeyCatch locks,
+are in blog_corrections.py. Articles unpublished in HeyCatch are removed, except when
 most of them vanish at once: that looks like an ended plan or an outage, so
 nothing is touched (see too_many_gone).
 
@@ -25,6 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from blog_corrections import correct
 from blog_html import add_toc, clean
 
 API = os.environ.get('SN_BLOG_API', 'https://sn-blog.young-resonance-17ed.workers.dev')
@@ -251,6 +253,7 @@ def main():
             full = get('/articles/' + urllib.parse.quote(slug)).get('article') or {}
             if not clean(full.get('content_html')):
                 raise RuntimeError('no article text')
+            full['content_html'] = correct(slug, full['content_html'])
             bodies[slug] = full
         except Exception as e:
             print('blog-sync: %s: %s (%s)' % (
