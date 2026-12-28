@@ -27,6 +27,11 @@
       install: { framework: 'web', agent: 'claude-code' },
     });
     window.__hcAnalytics = analytics;
+    // Funnel step before download_clicked: someone reached the download page.
+    var ua = navigator.userAgent || '';
+    var platform = /Android/i.test(ua) ? 'android'
+      : (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop';
+    analytics.trackEvent('get_page_viewed', { platform: platform });
     if (window.__snTap) analytics.trackEvent('download_clicked', window.__snTap);
     window.__hcReady = true;
   </script>
