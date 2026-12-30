@@ -171,8 +171,7 @@ function begin() {
 // ---- Arrival alert -----------------------------------------------------------------------------
 
 // Two ways. Browsers that take push messages are told even when the page is closed. The rest, which
-// includes every iPhone browser unless the page is on the Home Screen, can stay open and make a
-// sound.
+// includes every iPhone browser, can stay open and make a sound.
 const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -226,8 +225,6 @@ async function changePush(on) {
 
 function offerChoices(why) {
   setText('choices-title', why);
-  const onHomeScreen = matchMedia('(display-mode: standalone)').matches;
-  $('home-screen').hidden = !iPhone || onHomeScreen;
   $('choices').hidden = false;
 }
 
