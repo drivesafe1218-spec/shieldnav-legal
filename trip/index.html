@@ -55,12 +55,30 @@
       </button>
       <p class="notify-note" id="notify-note" role="status" hidden></p>
       <div class="choices" id="choices" hidden>
+        <!-- Shown only once our server says it can send texts. -->
+        <form class="text-me" id="text-form" novalidate hidden>
+          <label class="ask" for="phone">Get a text when they arrive</label>
+          <div class="row">
+            <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Mobile number" aria-describedby="text-error" />
+            <button id="text-send" type="submit">Text me</button>
+          </div>
+          <label class="agree">
+            <input id="agree" type="checkbox" />
+            <span>I agree to get one automated text from ShieldNav when this trip arrives.</span>
+          </label>
+          <p class="error" id="text-error" role="alert" hidden></p>
+          <p class="terms">Message and data rates may apply. Reply STOP to opt out, HELP for help. Your number is erased from the trip when it ends. <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy</a>.</p>
+        </form>
         <h2 id="choices-title"></h2>
+        <button class="choice" id="use-browser" type="button" hidden>
+          <strong>Get a browser alert</strong>
+          <span>This browser tells you, even with this page closed.</span>
+        </button>
         <button class="choice" id="stay-open" type="button">
           <strong>Keep this page open</strong>
           <span>Your screen stays on, and a sound plays when they arrive.</span>
         </button>
-        <a class="choice" href="/get/?utm_source=trip-alert" target="_blank" rel="noopener">
+        <a class="choice" id="use-app" href="/get/?utm_source=trip-alert" target="_blank" rel="noopener">
           <strong>Use the ShieldNav app</strong>
           <span>Get it, then tap the trip link again. It alerts you even when your phone is locked.</span>
         </a>

@@ -164,18 +164,22 @@ function begin() {
     pitch('Share your own drive', 'ShieldNav shows reported crime along your route, and lets people you trust follow you home. Try it free for 7 days.');
     return;
   }
-  if (recallAlert()) alert = 'push';
+  textTo = recallPhone();
+  if (textTo) alert = 'text';
+  else if (recallAlert()) alert = 'push';
   poll();
 }
 
 // ---- Arrival alert -----------------------------------------------------------------------------
 
-// Two ways. Browsers that take push messages are told even when the page is closed. The rest, which
-// includes every iPhone browser, can stay open and make a sound.
+// A text to the viewer's phone, once our server can send them (trip.texts). Otherwise, and for
+// anyone who would rather not give a number: browsers that take push messages are told even when the
+// page is closed, and the rest, which includes every iPhone browser, can stay open and make a sound.
 const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-let alert = 'off'; // off, push, open
+let alert = 'off'; // off, text, push, open
+let textTo = ''; // The number a text was asked for.
 let sound = null;
 let wakeLock = null;
 
@@ -193,6 +197,22 @@ function recallAlert() {
   } catch (e) { return false; }
 }
 
+// The number is kept in this tab only, so a reload can still say so and turn the text off.
+const PHONE_MEMORY = 'trip-text';
+function rememberPhone(number) {
+  textTo = number;
+  try {
+    if (number) sessionStorage.setItem(PHONE_MEMORY, token.slice(0, 8) + number);
+    else sessionStorage.removeItem(PHONE_MEMORY);
+  } catch (e) { /* Private browsing. */ }
+}
+function recallPhone() {
+  try {
+    const saved = sessionStorage.getItem(PHONE_MEMORY) || '';
+    return saved.startsWith(token.slice(0, 8)) ? saved.slice(8) : '';
+  } catch (e) { return ''; }
+}
+
 function note(text) {
   setText('notify-note', text);
   $('notify-note').hidden = !text;
@@ -203,6 +223,7 @@ function renderAlert() {
   button.hidden = false;
   button.setAttribute('aria-pressed', String(alert !== 'off'));
   setText('notify-label', alert === 'off' ? 'Notify me when they arrive'
+    : alert === 'text' ? 'We’ll text you when they arrive'
     : alert === 'push' ? 'We’ll notify you when they arrive' : 'Keeping this page open');
 }
 
@@ -224,8 +245,68 @@ async function changePush(on) {
 }
 
 function offerChoices(why) {
-  setText('choices-title', why);
+  const texts = Boolean(trip && trip.texts);
+  $('text-form').hidden = !texts;
+  textError('');
+  $('use-browser').hidden = !texts || !canPush;
+  // With texts there is one other way, not three: the app has its own button further down.
+  $('stay-open').hidden = texts && canPush;
+  $('use-app').hidden = texts;
+  setText('choices-title', texts ? 'Rather not give your number?' : why);
   $('choices').hidden = false;
+}
+
+function textError(text) {
+  setText('text-error', text);
+  $('text-error').hidden = !text;
+}
+
+// "3125550123" however it was typed, or nothing.
+function readPhone(text) {
+  const digits = text.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? digits : '';
+}
+
+async function askForText() {
+  const number = readPhone($('phone').value);
+  if (!number) {
+    textError('Enter a 10-digit US or Canadian mobile number.');
+    $('phone').focus();
+    return;
+  }
+  if (!$('agree').checked) {
+    textError('Tick the box to agree to the text.');
+    $('agree').focus();
+    return;
+  }
+  textError('');
+  $('text-send').disabled = true;
+  let status = 0;
+  try { status = (await post({ phone: number, on: true })).status; } catch (e) { /* No connection. */ }
+  $('text-send').disabled = false;
+  if (status === 200) {
+    rememberPhone(number);
+    alert = 'text';
+    $('choices').hidden = true;
+    note('One text to (' + number.slice(0, 3) + ') ' + number.slice(3, 6) + '-' + number.slice(6) +
+      '. You can close this page. If they stop sharing before they arrive, there is no text.');
+    renderAlert();
+  } else if (status === 410) poll();
+  else {
+    textError({
+      400: 'We can’t text that number. Enter a US or Canadian mobile number.',
+      409: 'This trip already has as many texts as it can send. Pick another way below.',
+      429: 'We can’t send more texts right now. Pick another way below.',
+    }[status] || 'Couldn’t set up the text. Try again.');
+  }
+}
+
+async function cancelText() {
+  const res = await post({ phone: textTo, on: false });
+  if (!res.ok && res.status !== 410) throw new Error('HTTP ' + res.status);
+  rememberPhone('');
+  alert = 'off';
+  note('');
 }
 
 async function holdScreen() {
@@ -275,17 +356,29 @@ function tripOver(status) {
     if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
   }
   rememberAlert(false);
+  rememberPhone('');
   stopAlert();
 }
 
 $('notify').addEventListener('click', async () => {
   note('');
   if (alert === 'open') { stopAlert(); renderAlert(); return; }
-  if (!canPush) {
+  if (alert === 'text') {
+    $('notify').disabled = true;
+    try { await cancelText(); } catch (e) { note('Couldn’t turn the text off. Try again.'); }
+    $('notify').disabled = false;
+    renderAlert();
+    return;
+  }
+  if (alert === 'off' && (trip.texts || !canPush)) {
     if (!$('choices').hidden) { $('choices').hidden = true; return; }
     offerChoices(iPhone ? 'iPhone browsers can’t send alerts from a page like this. Pick one:' : 'This browser can’t send alerts. Pick one:');
     return;
   }
+  togglePush();
+});
+
+async function togglePush() {
   const button = $('notify');
   button.disabled = true;
   try {
@@ -298,6 +391,14 @@ $('notify').addEventListener('click', async () => {
   }
   button.disabled = false;
   renderAlert();
+}
+$('use-browser').addEventListener('click', () => {
+  $('choices').hidden = true;
+  togglePush();
+});
+$('text-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  askForText();
 });
 $('stay-open').addEventListener('click', stayOpen);
 
