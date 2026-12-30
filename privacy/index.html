@@ -492,6 +492,16 @@
         only, that you asked. The driver is not told who is watching. On
         our website, the trip page loads its map from OpenFreeMap (Section 6.8).
       </li>
+      <li>
+        <strong>If you ask for a text:</strong> on our website you can instead give a mobile
+        number and agree to one automated text when the trip arrives. We keep the number with
+        that trip only, use it only for that text, and erase it from the trip when the trip ends,
+        whether or not a text was sent. Twilio sends the text for us (Section 6.9). To prevent
+        misuse we count how many texts a number has asked for that day, under a scrambled code
+        instead of the number itself. Your browser remembers the number in that tab only, until
+        the trip ends or you close the tab. We do not sell your number or your consent to be
+        texted, and we do not share either with anyone for their own marketing.
+      </li>
     </ul>
   </section>
 
@@ -654,6 +664,14 @@
       run HeyCatch or Cloudflare Web Analytics on that page, because its address contains the
       private link.
     </p>
+
+    <h3>6.9 Twilio Inc. (arrival texts)</h3>
+    <p>
+      If you ask for a text when a shared trip arrives, Twilio receives your mobile number and
+      the text of the message, and passes them to your phone company. Twilio keeps its own record
+      of the messages it sends, and of numbers that reply STOP, under its privacy policy:
+      <a href="https://www.twilio.com/en-us/legal/privacy" target="_blank" rel="noopener">twilio.com/en-us/legal/privacy</a>.
+    </p>
   </section>
 
   <section id="sharing">
@@ -753,6 +771,10 @@
               sharing, after 30 minutes without an update, or after 12 hours at most. A record that
               the trip existed and when it ended, with no location, is deleted about a day later. All of it is
               deleted sooner if you delete your account</td>
+        </tr>
+        <tr>
+          <td>Mobile number given for an arrival text</td>
+          <td>Erased from the trip when the trip ends. Twilio keeps its own record of messages it sent</td>
         </tr>
         <tr>
           <td>Saved places, recent destinations, and scheduled drives (addresses and coordinates)</td>
