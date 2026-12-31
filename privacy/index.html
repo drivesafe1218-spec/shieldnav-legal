@@ -493,10 +493,10 @@
         our website, the trip page loads its map from OpenFreeMap (Section 6.8).
       </li>
       <li>
-        <strong>If you ask for a text:</strong> on our website you can instead give a mobile
-        number and agree to one automated text when the trip arrives. We keep the number with
-        that trip only, use it only for that text, and erase it from the trip when the trip ends,
-        whether or not a text was sent. Twilio sends the text for us (Section 6.9). To prevent
+        <strong>If you ask for texts:</strong> on our website you can instead give a mobile
+        number and agree to automated texts about the trip, such as when it arrives or is
+        canceled. We hold the number only while the trip is running, use it only for texts about
+        that trip, and erase it when the trip ends. Twilio sends the texts for us (Section 6.9). To prevent
         misuse we count how many texts a number has asked for that day, under a scrambled code
         instead of the number itself. Your browser remembers the number in that tab only, until
         the trip ends or you close the tab. We do not sell your number or your consent to be
@@ -665,10 +665,10 @@
       private link.
     </p>
 
-    <h3>6.9 Twilio Inc. (arrival texts)</h3>
+    <h3>6.9 Twilio Inc. (trip texts)</h3>
     <p>
-      If you ask for a text when a shared trip arrives, Twilio receives your mobile number and
-      the text of the message, and passes them to your phone company. Twilio keeps its own record
+      If you ask for texts about a shared trip, Twilio receives your mobile number and the text
+      of each message, and passes them to your phone company. Twilio keeps its own record
       of the messages it sends, and of numbers that reply STOP, under its privacy policy:
       <a href="https://www.twilio.com/en-us/legal/privacy" target="_blank" rel="noopener">twilio.com/en-us/legal/privacy</a>.
     </p>
@@ -773,8 +773,8 @@
               deleted sooner if you delete your account</td>
         </tr>
         <tr>
-          <td>Mobile number given for an arrival text</td>
-          <td>Erased from the trip when the trip ends. Twilio keeps its own record of messages it sent</td>
+          <td>Mobile number given for texts about a trip</td>
+          <td>Erased when the trip ends. Twilio keeps its own record of messages it sent</td>
         </tr>
         <tr>
           <td>Saved places, recent destinations, and scheduled drives (addresses and coordinates)</td>
