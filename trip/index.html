@@ -57,17 +57,17 @@
       <div class="choices" id="choices" hidden>
         <!-- Shown only once our server says it can send texts. -->
         <form class="text-me" id="text-form" novalidate hidden>
-          <label class="ask" for="phone">Get a text when they arrive</label>
+          <label class="ask" for="phone">Get texts about this trip</label>
           <div class="row">
             <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Mobile number" aria-describedby="text-error" />
             <button id="text-send" type="submit">Text me</button>
           </div>
           <label class="agree">
             <input id="agree" type="checkbox" />
-            <span>I agree to get one automated text from ShieldNav when this trip arrives.</span>
+            <span>I agree to get automated texts from ShieldNav about this trip, such as when it arrives or is canceled.</span>
           </label>
           <p class="error" id="text-error" role="alert" hidden></p>
-          <p class="terms">Message and data rates may apply. Reply STOP to opt out, HELP for help. Your number is erased from the trip when it ends. <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy</a>.</p>
+          <p class="terms">Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. We erase your number when the trip ends. <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy</a>.</p>
         </form>
         <h2 id="choices-title"></h2>
         <button class="choice" id="use-browser" type="button" hidden>

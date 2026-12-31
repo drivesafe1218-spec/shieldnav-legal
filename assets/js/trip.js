@@ -223,7 +223,7 @@ function renderAlert() {
   button.hidden = false;
   button.setAttribute('aria-pressed', String(alert !== 'off'));
   setText('notify-label', alert === 'off' ? 'Notify me when they arrive'
-    : alert === 'text' ? 'We’ll text you when they arrive'
+    : alert === 'text' ? 'We’ll text you about this trip'
     : alert === 'push' ? 'We’ll notify you when they arrive' : 'Keeping this page open');
 }
 
@@ -275,7 +275,7 @@ async function askForText() {
     return;
   }
   if (!$('agree').checked) {
-    textError('Tick the box to agree to the text.');
+    textError('Tick the box to agree to the texts.');
     $('agree').focus();
     return;
   }
@@ -288,8 +288,8 @@ async function askForText() {
     rememberPhone(number);
     alert = 'text';
     $('choices').hidden = true;
-    note('One text to (' + number.slice(0, 3) + ') ' + number.slice(3, 6) + '-' + number.slice(6) +
-      '. You can close this page. If they stop sharing before they arrive, there is no text.');
+    note('Texts will go to (' + number.slice(0, 3) + ') ' + number.slice(3, 6) + '-' + number.slice(6) +
+      '. You can close this page.');
     renderAlert();
   } else if (status === 410) poll();
   else {
@@ -297,7 +297,7 @@ async function askForText() {
       400: 'We can’t text that number. Enter a US or Canadian mobile number.',
       409: 'This trip already has as many texts as it can send. Pick another way below.',
       429: 'We can’t send more texts right now. Pick another way below.',
-    }[status] || 'Couldn’t set up the text. Try again.');
+    }[status] || 'Couldn’t set up the texts. Try again.');
   }
 }
 
@@ -365,7 +365,7 @@ $('notify').addEventListener('click', async () => {
   if (alert === 'open') { stopAlert(); renderAlert(); return; }
   if (alert === 'text') {
     $('notify').disabled = true;
-    try { await cancelText(); } catch (e) { note('Couldn’t turn the text off. Try again.'); }
+    try { await cancelText(); } catch (e) { note('Couldn’t turn the texts off. Try again.'); }
     $('notify').disabled = false;
     renderAlert();
     return;
