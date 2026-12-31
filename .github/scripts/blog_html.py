@@ -131,7 +131,8 @@ def text_of(fragment):
 
 def add_toc(body):
     """Insert a table of contents: one link per <h2 id> except #faq, right after
-    the Key takeaways list, else on top. `body` must come from clean()."""
+    the Key takeaways list (an intro may come before it), else on top. `body`
+    must come from clean()."""
     heads = [(i, text_of(t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S)
              if i != 'faq']
     if not heads:
@@ -139,6 +140,6 @@ def add_toc(body):
     items = ''.join('<li><a href="#%s">%s</a></li>' % (i, html.escape(t, quote=False)) for i, t in heads)
     toc = ('\n<nav class="toc" aria-labelledby="toc-heading"><h2 id="toc-heading">Table of contents</h2>'
            '<ol>%s</ol></nav>\n' % items)
-    m = re.match(r'<h2>[^<]*key takeaways[^<]*</h2>\s*(?:<(ul|ol)>.*?</\1>)?', body, re.S | re.I)
+    m = re.search(r'<h2>[^<]*key takeaways[^<]*</h2>\s*(?:<(ul|ol)>.*?</\1>)?', body, re.S | re.I)
     at = m.end() if m else 0
     return body[:at] + toc + body[at:].lstrip('\n')

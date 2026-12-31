@@ -1,7 +1,8 @@
 """Wording fixes for articles that are already published in HeyCatch.
 
 HeyCatch can only edit an article before it publishes. After that its text is
-locked, so a wrong fact is corrected here, on the way into the saved page.
+locked, so a wrong fact or a weak opening
+is changed here, on the way into the saved page.
 blog_sync.py applies these to the article's HTML on every run.
 
 Each entry is (wrong text, right text) and must match HeyCatch's HTML exactly.
@@ -38,6 +39,43 @@ CORRECTIONS = {
         ('After that, Premium is $3.99', 'After that, the subscription is $3.99'),
         ('Premium costs $3.99', 'the subscription costs $3.99'),
         ('itself is free on iOS, so', 'itself is free on iPhone and Android, so'),
+    ],
+    # New opening (Zack, 2026-12-31): the answer first, then the takeaways.
+    'rush-hour-traffic-chicago': [
+        (
+            '<h2>Key takeaways</h2>\n'
+            "<ul><li>Chicago's weekday rush hour runs roughly 7 to 9 a.m. and 4 to 7 p.m., with the evening peak "
+            'stretching longer because departures stagger.</li><li>The Kennedy, Dan Ryan, and Eisenhower '
+            'expressways clog first, and the street grid backs up soon after as drivers shift onto arterials like'
+            ' Lake Shore Drive.</li><li>Shifting your departure by 15 to 30 minutes often moves you out of the '
+            'heaviest window, and for evening plans leaving after 6:30 p.m. usually beats a 5 p.m. '
+            'start.</li><li>Congestion has crept into midday and weekend windows, so a 2 p.m. Saturday errand can'
+            ' no longer assume empty expressways.</li><li>Check both the route and crime reported around your '
+            'destination before you leave, then pick the safest parking spot while you still have '
+            'options.</li></ul>\n'
+            '<p>Rush hour traffic in Chicago peaks on weekdays from roughly 7 to 9 a.m. and 4 to 7 p.m., with the'
+            ' Kennedy, Dan Ryan, and Eisenhower expressways clogging first and the street grid backing up soon '
+            "after. If you're driving to evening plans, the worst of it hits between 4 and 6 p.m., so a 6:30 "
+            "departure often moves far better than a 5:00 one. Below you'll find corridor-by-corridor timing, how"
+            " to read a traffic map before you leave, and how Chicago's peaks stack up against New York, Boston, "
+            'and Houston.</p>',
+            "<p>Chicago's rush hour runs from about 7 to 9 a.m. and 4 to 7 p.m. on weekdays. Drivers here each lost "
+            '112 hours to traffic in 2025, the most of any U.S. city, '
+            '<a href="https://inrix.com/press-releases/2025-global-traffic-scorecard-us/">according to INRIX</a>.</p>\n'
+            "<p>Some roads clear sooner than others. If you're leaving downtown in the evening, the Kennedy "
+            'Expressway is usually at its worst from about 4 to 6:30 p.m. Lake Shore Drive eases up around 6. The '
+            '<a href="#which-chicago-expressways-and-corridors-are-worst-during-rush-ho">table below</a> has the '
+            'worst hours for each expressway.</p>\n'
+            '<p>Most map apps will tell you which route is fastest. They won\'t tell you about the crime reported '
+            'along it. <a href="https://shieldnav.com/">ShieldNav</a>, our navigation app, shows you both, so you '
+            'can compare your routes before you go.</p>\n'
+            '<h2>Key takeaways</h2>\n'
+            '<ul><li>The Kennedy, Dan Ryan and Eisenhower expressways back up first. Lake Shore Drive and other '
+            'big streets fill up soon after.</li><li>Leaving 15 to 30 minutes earlier or later often gets you out'
+            ' of the worst of it.</li><li>The evening rush lasts longer than the morning one, because people '
+            'leave work at different times.</li><li>Weekends get busy too, especially Saturday afternoons near '
+            'shopping areas.</li></ul>',
+        ),
     ],
 }
 
