@@ -26,7 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from blog_corrections import correct
+from blog_corrections import correct, correct_headings
 from blog_html import add_toc, clean
 
 API = os.environ.get('SN_BLOG_API', 'https://sn-blog.young-resonance-17ed.workers.dev')
@@ -230,7 +230,7 @@ def write_if_changed(path, text):
 
 def main():
     try:
-        articles = [a for a in all_articles() if SLUG_RE.match(a.get('slug') or '')]
+        articles = [correct_headings(a['slug'], a) for a in all_articles() if SLUG_RE.match(a.get('slug') or '')]
     except Exception as e:  # never fail the run on an API hiccup
         print('blog-sync: API unreachable, nothing changed: %s' % e)
         return 0
@@ -254,6 +254,8 @@ def main():
             if not clean(full.get('content_html')):
                 raise RuntimeError('no article text')
             full['content_html'] = correct(slug, full['content_html'])
+            if isinstance(full.get('jsonLd'), dict):
+                correct_headings(slug, full['jsonLd'])
             bodies[slug] = full
         except Exception as e:
             print('blog-sync: %s: %s (%s)' % (

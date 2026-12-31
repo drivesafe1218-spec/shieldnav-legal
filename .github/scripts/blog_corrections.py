@@ -41,6 +41,24 @@ CORRECTIONS = {
     ],
 }
 
+# The same, for an article's title and description. These reach the page, the
+# structured data, and every list and "Keep reading" link that shows the title.
+HEADING_CORRECTIONS = {
+    'read-neighbourhood-crime-map': [
+        ('Before Night Drives', 'Before You Drive'),
+        ('before driving at night.', 'before you drive.'),
+    ],
+}
+
+
+def correct_headings(slug, record):
+    """Fix the title and description fields of an article or its JSON-LD, in place."""
+    for key in ('title', 'headline', 'name', 'meta_description', 'description'):
+        if isinstance(record.get(key), str):
+            for wrong, right in HEADING_CORRECTIONS.get(slug, ()):
+                record[key] = record[key].replace(wrong, right)
+    return record
+
 
 def correct(slug, text):
     """The article's HTML with its fixes applied."""
