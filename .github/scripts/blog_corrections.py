@@ -8,8 +8,13 @@ blog_sync.py applies these to the article's HTML on every run.
 Each entry is (wrong text, right text) and must match HeyCatch's HTML exactly.
 A fix that no longer matches prints a warning and changes nothing.
 """
+import re
+
 OLD_AREAS = 'Chicago, Schaumburg, Downers Grove and Hanover Park'
-CITIES = '21 major U.S. cities, including Chicago, New York, Los Angeles and San Francisco'
+# What the site says ShieldNav covers. Articles written in HeyCatch before the
+# last expansion say "21 major U.S. cities"; current_coverage() updates them.
+COVERAGE = '31 U.S. cities and counties'
+CITIES = COVERAGE + ', including Chicago, New York, Los Angeles and San Francisco'
 
 CORRECTIONS = {
     'parking-garage-tips-chicago-events': [
@@ -22,8 +27,8 @@ CORRECTIONS = {
         ('at a Schaumburg concert venue or a Downers Grove shopping lot',
          'at a concert venue in Dallas or a shopping lot in Seattle'),
         ('the same way it does in the city.', 'the same way it does in Chicago.'),
-        ('limited to the four covered areas', 'limited to the 21 covered cities'),
-        ('limited to those four areas', 'limited to those 21 cities'),
+        ('limited to the four covered areas', 'limited to the covered cities'),
+        ('limited to those four areas', 'limited to those areas'),
     ],
     'turn-by-turn-navigation-how-it-works': [
         ('pre-drive crime context on iOS,', 'pre-drive crime context on iPhone and Android,'),
@@ -89,12 +94,19 @@ HEADING_CORRECTIONS = {
 }
 
 
+def current_coverage(text):
+    """The text with any older coverage count brought up to date."""
+    text = re.sub(r'\b21 (major )?U\.S\. cities\b', COVERAGE, text or '')
+    return re.sub(r'\bthose 21 cities\b', 'those areas', text)
+
+
 def correct_headings(slug, record):
     """Fix the title and description fields of an article or its JSON-LD, in place."""
     for key in ('title', 'headline', 'name', 'meta_description', 'description'):
         if isinstance(record.get(key), str):
             for wrong, right in HEADING_CORRECTIONS.get(slug, ()):
                 record[key] = record[key].replace(wrong, right)
+            record[key] = current_coverage(record[key])
     return record
 
 
@@ -105,4 +117,4 @@ def correct(slug, text):
             print('::warning::blog-sync: %s: a correction no longer matches: "%s"' % (slug, wrong))
             continue
         text = text.replace(wrong, right)
-    return text
+    return current_coverage(text)

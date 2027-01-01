@@ -95,7 +95,7 @@
 
 <header class="page-hero">
   <h1>Crime Data Disclaimer</h1>
-  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: December 17, 2026</p>
+  <p class="meta">Effective Date: June 21, 2026 &nbsp;|&nbsp; Last Revised: January 1, 2027</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
@@ -154,7 +154,7 @@
 
   <section id="s3">
     <h2>3. Data Sources by City</h2>
-    <p>Each city's crime data comes from the source below, under the license or terms shown. The credit in the last column is the attribution the app displays wherever that city's data appears.</p>
+    <p>Each city's or county's crime data comes from the source below, under the license or terms shown. The credit in the last column is the attribution the app displays wherever that city's data appears.</p>
     <div class="table-scroll">
       <table>
         <thead>
@@ -313,6 +313,76 @@
             <td>No restrictions on use (<a href="https://nycadmincode.readthedocs.io/t23/c05/" target="_blank" rel="noopener">NYC Administrative Code &sect;&nbsp;23-502(d)</a>)</td>
             <td>New York City Police Department (NYPD) via NYC Open Data</td>
           </tr>
+          <!-- data-city="atlanta" -->
+          <tr data-city="atlanta">
+            <td>Atlanta, GA</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=774475034b694ce68b6d2e887aa96544" target="_blank" rel="noopener">Atlanta Police Department Crime Data (APD open data)</a></td>
+            <td>Free to use with no restrictions (written permission from the Atlanta Police Department, December 2026); not used to recreate official reports</td>
+            <td>Atlanta Police Department, City of Atlanta Open Data</td>
+          </tr>
+          <!-- data-city="marin" -->
+          <tr data-city="marin">
+            <td>Marin County (Sheriff), CA</td>
+            <td><a href="https://data.marincounty.gov/Public-Safety/County-Sheriff-Reported-Crimes/ahxi-5nsc" target="_blank" rel="noopener">County of Marin Open Data (County Sheriff Reported Crimes)</a></td>
+            <td>ODbL 1.0</td>
+            <td>Contains information from the County of Marin's County Sheriff Reported Crimes dataset, which is made available under the Open Database License (ODbL).</td>
+          </tr>
+          <!-- data-city="mesa" -->
+          <tr data-city="mesa">
+            <td>Mesa, AZ</td>
+            <td><a href="https://data.mesaaz.gov/d/t445-fism" target="_blank" rel="noopener">City of Mesa Open Data (Police Criminal Offenses 2020-present)</a></td>
+            <td>City of Mesa Open Data Terms of Use (open license)</td>
+            <td>Source: City of Mesa (Mesa Police Department, Police Criminal Offenses).</td>
+          </tr>
+          <!-- data-city="montgomerymd" -->
+          <tr data-city="montgomerymd">
+            <td>Montgomery County, MD</td>
+            <td><a href="https://data.montgomerycountymd.gov/Public-Safety/Crime/icn6-v9z3" target="_blank" rel="noopener">dataMontgomery (Crime)</a></td>
+            <td>Public domain</td>
+            <td>Montgomery County, MD</td>
+          </tr>
+          <!-- data-city="tacoma" -->
+          <tr data-city="tacoma">
+            <td>Tacoma, WA</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=a27ad2206f16467793c17d33422c3e91" target="_blank" rel="noopener">City of Tacoma Reported Crime (Tacoma Open Data)</a></td>
+            <td>City of Tacoma open data disclaimer</td>
+            <td>City of Tacoma, Tacoma Police Department (Open Data)</td>
+          </tr>
+          <!-- data-city="everett" -->
+          <tr data-city="everett">
+            <td>Everett, WA</td>
+            <td><a href="https://data.everettwa.gov/Safe-Community/Police-Cases/szww-y224" target="_blank" rel="noopener">City of Everett Police Cases (Everett Open Data)</a></td>
+            <td><a href="https://everettwa.gov/2464/Open-Data-Terms-of-Use-and-Privacy" target="_blank" rel="noopener">City of Everett Open Data Terms of Use</a></td>
+            <td>City of Everett, Everett Police Department (Open Data)</td>
+          </tr>
+          <!-- data-city="boulder" -->
+          <tr data-city="boulder">
+            <td>Boulder, CO</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=ff3891e486d54007924f6176f8fd9ecb" target="_blank" rel="noopener">City of Boulder Open Data (Boulder PD Offenses)</a></td>
+            <td><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> (City of Boulder open data terms)</td>
+            <td>City of Boulder, Boulder Police Department</td>
+          </tr>
+          <!-- data-city="stpaul" -->
+          <tr data-city="stpaul">
+            <td>Saint Paul, MN</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=a2ef17136fe84735b469c04975dc3df1" target="_blank" rel="noopener">City of Saint Paul Open Information (Crime Incident Report)</a></td>
+            <td>Public domain</td>
+            <td>City of Saint Paul, Saint Paul Police Department</td>
+          </tr>
+          <!-- data-city="auburnwa" -->
+          <tr data-city="auburnwa">
+            <td>Auburn, WA</td>
+            <td><a href="https://data.auburnwa.gov/Public-Safety/Crimes/8g4u-7zzy" target="_blank" rel="noopener">City of Auburn Open Data (Crimes)</a></td>
+            <td>Public domain</td>
+            <td>City of Auburn</td>
+          </tr>
+          <!-- data-city="virginiabeach" -->
+          <tr data-city="virginiabeach">
+            <td>Virginia Beach, VA</td>
+            <td><a href="https://www.arcgis.com/home/item.html?id=67bc708103e746f18e216c32ba39febe" target="_blank" rel="noopener">City of Virginia Beach Open Data (Police Incident Reports)</a></td>
+            <td>CC0 1.0 (City of Virginia Beach open data Terms of Use)</td>
+            <td>City of Virginia Beach, Virginia Beach Police Department</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -339,12 +409,6 @@
           </tr>
         </thead>
         <tbody>
-          <tr data-city="atlanta">
-            <td>Atlanta, GA</td>
-            <td><a href="https://www.arcgis.com/home/item.html?id=774475034b694ce68b6d2e887aa96544" target="_blank" rel="noopener">Atlanta Police Department Crime Data (APD open data)</a></td>
-            <td>Free to use with no restrictions (written permission from the Atlanta Police Department, December 2026); not used to recreate official reports</td>
-            <td>Atlanta Police Department, City of Atlanta Open Data</td>
-          </tr>
           <tr data-city="longbeach">
             <td>Long Beach, CA</td>
             <td><a href="https://www.arcgis.com/home/item.html?id=db3defed7a894a6088b98ec16b4b5dfa" target="_blank" rel="noopener">City of Long Beach GeoHub (Police Crime Mapping)</a></td>
@@ -356,60 +420,6 @@
             <td><a href="https://www.arcgis.com/home/item.html?id=74c62e65e3b347e289a07d02d4b8c899" target="_blank" rel="noopener">City of Rochester RPD Part I Crime, 2011 to Present</a></td>
             <td>ODbL 1.0</td>
             <td>Contains information from the City of Rochester RPD Part I Crime dataset, which is made available under the Open Database License (ODbL).</td>
-          </tr>
-          <tr data-city="marin">
-            <td>Marin County (Sheriff), CA</td>
-            <td><a href="https://data.marincounty.gov/Public-Safety/County-Sheriff-Reported-Crimes/ahxi-5nsc" target="_blank" rel="noopener">County of Marin Open Data (County Sheriff Reported Crimes)</a></td>
-            <td>ODbL 1.0</td>
-            <td>Contains information from the County of Marin's County Sheriff Reported Crimes dataset, which is made available under the Open Database License (ODbL).</td>
-          </tr>
-          <tr data-city="mesa">
-            <td>Mesa, AZ</td>
-            <td><a href="https://data.mesaaz.gov/d/t445-fism" target="_blank" rel="noopener">City of Mesa Open Data (Police Criminal Offenses 2020-present)</a></td>
-            <td>City of Mesa Open Data Terms of Use (open license)</td>
-            <td>Source: City of Mesa (Mesa Police Department, Police Criminal Offenses).</td>
-          </tr>
-          <tr data-city="montgomerymd">
-            <td>Montgomery County, MD</td>
-            <td><a href="https://data.montgomerycountymd.gov/Public-Safety/Crime/icn6-v9z3" target="_blank" rel="noopener">dataMontgomery (Crime)</a></td>
-            <td>Public domain</td>
-            <td>Montgomery County, MD</td>
-          </tr>
-          <tr data-city="tacoma">
-            <td>Tacoma, WA</td>
-            <td><a href="https://www.arcgis.com/home/item.html?id=a27ad2206f16467793c17d33422c3e91" target="_blank" rel="noopener">City of Tacoma Reported Crime (Tacoma Open Data)</a></td>
-            <td>City of Tacoma open data disclaimer</td>
-            <td>City of Tacoma, Tacoma Police Department (Open Data)</td>
-          </tr>
-          <tr data-city="everett">
-            <td>Everett, WA</td>
-            <td><a href="https://data.everettwa.gov/Safe-Community/Police-Cases/szww-y224" target="_blank" rel="noopener">City of Everett Police Cases (Everett Open Data)</a></td>
-            <td><a href="https://everettwa.gov/2464/Open-Data-Terms-of-Use-and-Privacy" target="_blank" rel="noopener">City of Everett Open Data Terms of Use</a></td>
-            <td>City of Everett, Everett Police Department (Open Data)</td>
-          </tr>
-          <tr data-city="boulder">
-            <td>Boulder, CO</td>
-            <td><a href="https://www.arcgis.com/home/item.html?id=ff3891e486d54007924f6176f8fd9ecb" target="_blank" rel="noopener">City of Boulder Open Data (Boulder PD Offenses)</a></td>
-            <td><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> (City of Boulder open data terms)</td>
-            <td>City of Boulder, Boulder Police Department</td>
-          </tr>
-          <tr data-city="stpaul">
-            <td>Saint Paul, MN</td>
-            <td><a href="https://www.arcgis.com/home/item.html?id=a2ef17136fe84735b469c04975dc3df1" target="_blank" rel="noopener">City of Saint Paul Open Information (Crime Incident Report)</a></td>
-            <td>Public domain</td>
-            <td>City of Saint Paul, Saint Paul Police Department</td>
-          </tr>
-          <tr data-city="auburnwa">
-            <td>Auburn, WA</td>
-            <td><a href="https://data.auburnwa.gov/Public-Safety/Crimes/8g4u-7zzy" target="_blank" rel="noopener">City of Auburn Open Data (Crimes)</a></td>
-            <td>Public domain</td>
-            <td>City of Auburn</td>
-          </tr>
-          <tr data-city="virginiabeach">
-            <td>Virginia Beach, VA</td>
-            <td><a href="https://www.arcgis.com/home/item.html?id=67bc708103e746f18e216c32ba39febe" target="_blank" rel="noopener">City of Virginia Beach Open Data (Police Incident Reports)</a></td>
-            <td>CC0 1.0 (City of Virginia Beach open data Terms of Use)</td>
-            <td>City of Virginia Beach, Virginia Beach Police Department</td>
           </tr>
         </tbody>
       </table>
