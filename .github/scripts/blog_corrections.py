@@ -13,7 +13,7 @@ import re
 OLD_AREAS = 'Chicago, Schaumburg, Downers Grove and Hanover Park'
 # What the site says ShieldNav covers. Articles written in HeyCatch before the
 # last expansion say "21 major U.S. cities"; current_coverage() updates them.
-COVERAGE = '31 U.S. cities and counties'
+COVERAGE = '33 U.S. cities and counties'
 CITIES = COVERAGE + ', including Chicago, New York, Los Angeles and San Francisco'
 
 CORRECTIONS = {
@@ -96,7 +96,7 @@ HEADING_CORRECTIONS = {
 
 def current_coverage(text):
     """The text with any older coverage count brought up to date."""
-    text = re.sub(r'\b21 (major )?U\.S\. cities\b', COVERAGE, text or '')
+    text = re.sub(r'\b(21 (major )?U\.S\. cities|31 U\.S\. cities and counties)\b', COVERAGE, text or '')
     return re.sub(r'\bthose 21 cities\b', 'those areas', text)
 
 
